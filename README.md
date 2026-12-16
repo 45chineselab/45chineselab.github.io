@@ -1,12 +1,13 @@
 # 李老師的中文課
 
-## 發佈至 GitHub Pages
+## 更新 45chineselab.github.io
 
-1. 解壓 ZIP，將解壓後的檔案與資料夾上傳到儲存庫根目錄。根目錄應直接看到 `index.html`、`styles.css`、`.nojekyll` 和各分頁資料夾。
-2. 提交到 `main`。到 **Settings → Pages**，在 **Source** 選 **Deploy from a branch**，然後選 `main` 和 `/(root)`，按 **Save**。
-3. 部署完成後，在 **Settings → Pages** 開啟網站連結。
+1. 解壓這份修正版 ZIP。所有檔案都在同一層，包括 `index.html`、`courses.html`、`teaching-tools.html`、`learning-tools.html`、`linguistics-olympiad.html`、`styles.css` 和各張圖片。
+2. 在 GitHub 的儲存庫根目錄打開 **Add file → Upload files**，按 **choose your files**，選中解壓後的全部檔案。
+3. 確認清單的首頁叫 `index.html`，提交到網站目前發佈的分支。網站已啟用 Pages 時可沿用既有設定。
+4. 等 Pages 部署完成，開啟 https://45chineselab.github.io/ 。
 
-首頁亦可雙擊 `index.html` 開啟。網頁、封面、本地遊戲與 APLO 講義可離線使用。影片和其他外部連結需要連網。
+四個分頁與四款遊戲都使用獨立檔名。以前上傳的 `index (1).html` 等重複檔案不會被新版選單引用。
 
 ### APLO 原卷來源
 
