@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>岳陽樓記・洞庭闖關</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;background:#141415;color:#efede8;--gold:#f7cc73;--line:#ffffff2d;--muted:#bdbdbb}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 4px),#141415}
+main{width:min(1080px,100%);padding:clamp(12px,3vw,38px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+h1,h2{margin:0;font-family:"Noto Serif CJK TC","Songti TC","PMingLiU",serif}
+h1{font-size:clamp(1.65rem,4.4vw,2.9rem);letter-spacing:.07em}
+h2{font-size:clamp(1.5rem,4vw,2.5rem);line-height:1.25}
+.hud{display:flex;gap:15px;color:var(--muted);font-size:.85rem;flex-wrap:wrap}.hud strong{color:var(--gold);font-variant-numeric:tabular-nums}
+.track{display:flex;gap:5px;margin-bottom:10px}.track span{height:4px;background:#ffffff24;flex:1;border-radius:10px;overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--gold)}
+.stage{position:relative;background:#292929;border:2px solid #767573;border-radius:3px;overflow:hidden;box-shadow:5px 5px 0 #070708,0 20px 54px #0007}
+canvas{display:block;width:100%;aspect-ratio:2.15;min-height:286px;touch-action:manipulation;image-rendering:pixelated}
+.canvas-caption{position:absolute;top:12px;left:12px;background:#111112e8;color:#f7eedc;padding:6px 11px;border:1px solid var(--line);border-radius:2px;font-size:.8rem;pointer-events:none;letter-spacing:.06em}
+.cover{position:absolute;inset:0;display:grid;place-items:center;padding:10px;background:#11111245;text-align:center}.cover[hidden]{display:none}
+.intro{padding:clamp(14px,3vw,32px);border:1px solid #f4cc8450;border-radius:2px;background:#161617ed;box-shadow:5px 5px 0 #080808b0;max-width:36rem}
+p{margin:.65em 0;line-height:1.6}.intro p{color:#dedbd4}#teacher-link{color:var(--gold);font-size:.86rem}#start-status{margin:.35em 0 0;font-size:.83rem}.quiz-feedback-error{color:#863728}.intro button{margin-top:5px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px;color:var(--muted);font-size:.85rem}
+button{font:inherit;font-weight:700;border:1px solid transparent;border-radius:2px;padding:.65em 1.05em;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}.primary{background:var(--gold);color:#242d25}.secondary{background:#282828;color:#f4f1e6;border-color:#72716e}.secondary:disabled{opacity:.5;cursor:default}
+.control{display:flex;gap:7px;flex-shrink:0}.control button{min-height:44px}
+dialog{border:1px solid #d6bf8f;border-radius:3px;width:min(600px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:#f4efdf;color:#202e29;padding:clamp(15px,4vw,30px);box-shadow:0 18px 65px #0008}
+dialog::backdrop{background:#111112c7}dialog h2{font-size:clamp(1.25rem,3vw,1.7rem);margin-bottom:12px}.quiz-meta{margin:0 0 7px;color:#4d6257;font-weight:bold;font-size:.88rem}
+#prompt{margin-bottom:12px}.options{display:grid;gap:7px}.option{display:flex;gap:11px;align-items:baseline;text-align:left;background:#fffdf5;color:#28362e;border-color:#c6c9b8;line-height:1.4;padding:.56em .75em}.option:hover:not(:disabled){border-color:#486951;background:#e7eddd}.option:focus-visible{outline-color:#116747}.option:disabled{cursor:default}.option.good{background:#d8ead6;border-color:#529466}.option.bad{background:#f5dcd4;border-color:#b16d5b}.letter{color:#405e50;min-width:1em}.feedback{line-height:1.5;margin:12px 0;color:#263b30}.actions{text-align:right;margin-top:12px}
+
+[hidden]{display:none!important}
+.student-fields{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;text-align:left;margin:12px 0 6px}
+.student-fields label,.report-label{display:block;font-size:.9rem;font-weight:700}
+.student-fields input,#report{display:block;width:100%;margin-top:4px;border:1px solid #797971;border-radius:3px;padding:.57rem .65rem;font:inherit;font-size:1rem}
+.student-fields input{color:#f5f1e9;background:#242425}
+.student-fields input:focus-visible,#report:focus-visible{outline:2px solid #b69c57;outline-offset:2px}
+#result .actions{display:flex;justify-content:flex-start;align-items:center;gap:8px;flex-wrap:wrap;text-align:left}
+#result .actions.secondary-actions{margin-top:16px;padding-top:12px;border-top:1px solid #c6c9b8}
+#report{background:#fffdf5;color:#26352d;line-height:1.45;resize:vertical;min-height:7em}
+#report-status{font-size:.88rem;margin:.55em 0 0;color:#47574d}
+
+@media(max-width:530px){footer{align-items:center}.hud{gap:10px}.hint{max-width:12em}.intro p{font-size:.9rem}header{margin-bottom:9px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1 id="game-title">岳陽樓記・洞庭闖關</h1></div><div class="hud"><span>遊玩 <strong id="clock">0 / 100 秒</strong></span><span>已答 <strong id="count">0 / 10</strong></span><span>燈火 <strong id="lights">0</strong></span></div></header>
+<div class="track" aria-hidden="true"></div>
+<div class="stage">
+<canvas id="world" width="480" height="224" aria-label="洞庭湖跳台場景"></canvas>
+<span class="canvas-caption" id="scene">洞庭一望</span>
+<div class="cover" id="cover">
+
+<div class="intro">
+<h2 id="cover-title">從湖邊跳上岳陽樓</h2><p id="cover-text">每玩 10 秒答一題。答完 10 題即可結算。</p>
+<form id="student-form" autocomplete="off">
+<div class="student-fields">
+<label for="student-class">班別<input id="student-class" maxlength="18" placeholder="例：高二B" required></label>
+<label for="student-number">學號<input id="student-number" inputmode="numeric" maxlength="3" placeholder="例：08" required></label>
+</div>
+<button class="primary" id="start" type="submit">開始闖關</button>
+<p id="start-status" role="status" hidden></p>
+</form>
+<button class="primary" id="resume" type="button" hidden>繼續闖關</button>
+</div>
+</div>
+</div>
+<footer><span class="hint">空白鍵、↑ 或點畫面跳躍</span><div class="control"><button class="secondary" id="pause" disabled>暫停</button><button class="secondary" id="jump" disabled>跳躍 ↑</button></div></footer>
+</main>
+<dialog id="quiz" aria-labelledby="quiz-title">
+<p class="quiz-meta" id="quiz-meta"></p><h2 id="quiz-title" tabindex="-1">原文問答</h2><p id="prompt"></p>
+<div class="options" id="options"></div>
+<p class="feedback" id="feedback" aria-live="polite" hidden></p>
+<div class="actions"><button class="primary" id="next" hidden>繼續闖關</button></div>
+</dialog>
+<dialog id="result" aria-labelledby="result-title">
+
+<h2 id="result-title" tabindex="-1">闖關完成</h2><p id="summary"></p>
+<label for="report" class="report-label">學習報告</label>
+<textarea id="report" rows="8" readonly spellcheck="false" wrap="soft"></textarea>
+<div class="actions"><button class="primary" id="copy-report">複製報告</button><button class="secondary" id="download-report">下載文字檔</button></div>
+<p id="report-status" role="status"></p>
+<div class="actions secondary-actions"><button class="secondary" id="replay">再玩一次</button><button class="secondary" id="change-student">更換學生</button></div>
+</dialog>
+<script>
+"use strict";
+const config = {"mode": "demo", "title": "岳陽樓記・洞庭闖關", "questions": [{"title": "洞庭湖的景象", "stem": "「朝暉夕陰，氣象萬千」着重寫出洞庭湖的甚麼特點？", "choices": ["暮色中湖面的遼闊", "早晚之間景象的變化", "陰雨中風浪的猛烈", "日光下湖水的澄澈"], "answer": 1, "reason": "「朝暉」與「夕陰」對舉，寫出早晚光景的變化。"}, {"stem": "「銜遠山，吞長江」中的「銜」「吞」，有甚麼表達效果？", "choices": ["寫出湖水倒映山影時的平靜", "寫出山與江的先後出現", "寫出洞庭湖連接山江的宏闊氣勢", "寫出登樓者在樓上辨認山勢的過程"], "answer": 2, "reason": "「銜」和「吞」把湖與山江的關係寫得有動感，也凸顯湖面的宏闊。", "title": "第 2 題"}, {"title": "陰雨中的登樓者", "stem": "下列哪一句最直接寫出登樓者此時的心情？", "choices": ["陰風怒號，濁浪排空", "日星隱曜，山岳潛形", "薄暮冥冥，虎嘯猿啼", "滿目蕭然，感極而悲者矣"], "answer": 3, "reason": "「感極而悲」直接寫出登樓者的悲情。前三項分別描寫風浪、光線和暮景中的聲音。"}, {"stem": "「去國懷鄉，憂讒畏譏」中的「國」指甚麼？", "choices": ["國都", "故鄉", "國土", "朝廷官署"], "answer": 0, "reason": "此處「國」指國都。「去國」即離開京城。", "title": "第 4 題"}, {"title": "晴日中的登樓者", "stem": "「心曠神怡，寵辱偕忘」中的「寵辱偕忘」是甚麼意思？", "choices": ["一時把得寵與受辱都忘卻了", "忘了自己曾怎樣對待得寵或受辱的人", "因受人賞識而忘了過去所受的屈辱", "把得寵和受辱看成同一種遭遇"], "answer": 0, "reason": "「寵辱」指得寵與受辱，「偕」是「一同」的意思。"}, {"stem": "「浮光躍金，靜影沉璧」怎樣描寫月下湖面？", "choices": ["前句寫天上的月，後句寫岸邊的玉石", "前句寫水面平靜，後句寫風吹起波浪", "兩句分別寫落日和升月，交代時間推移", "前句寫波光閃動，後句寫月影靜映"], "answer": 3, "reason": "「躍金」寫波光閃動，「沉璧」寫平靜水面中的月影如玉璧。", "title": "第 6 題"}, {"title": "古仁人的心境", "stem": "「不以物喜，不以己悲」中的兩個「以」都可解作甚麼？", "choices": ["憑藉", "用來", "因為", "認為"], "answer": 2, "reason": "兩個「以」都表示原因，寫古仁人的喜悲不因外物或個人遭遇而改變。"}, {"stem": "「居廟堂之高則憂其民，處江湖之遠則憂其君」中的「進」和「退」對應甚麼？", "choices": ["進入岳陽樓和離開岳陽樓", "入朝為官和遠離朝廷", "進城任職和退回家鄉", "受到讚賞和受到批評"], "answer": 1, "reason": "「進」對應「居廟堂之高」，「退」對應「處江湖之遠」。", "title": "第 8 題"}, {"title": "古仁人的憂樂", "stem": "「先天下之憂而憂，後天下之樂而樂」最能表現古仁人的甚麼胸懷？", "choices": ["身居高位時憂慮民生，退隱時享受山水", "把天下人的憂樂看得比個人的享樂更重要", "與天下人同時感到憂愁，同時享受安樂", "先為自己的前途憂慮，再關心天下人的安樂"], "answer": 1, "reason": "「先憂」與「後樂」寫出古仁人把天下人的憂樂放在個人享樂之前。"}, {"stem": "「微斯人，吾誰與歸」中的「斯人」指哪一類人？", "choices": ["受朝廷賞識的官員", "同遊岳陽樓的朋友", "以天下憂樂為念的古仁人", "在陰晴景象中有所感慨的遷客騷人"], "answer": 2, "reason": "「斯人」承接前文所寫的古仁人，作者用反問表明自己的志趣。", "title": "第 10 題"}]};
+const questions = config.questions;
+const totalSeconds = questions.length*10;
+const questionsPerScene = questions.length/5;
+const live = config.mode === "live";
+const practice = config.mode === "preview";
+let attemptId = null, answerPending = false, startPending = false;
+const stageNames = ["洞庭一望","霪雨霏霏","春和景明","皓月千里","岳陽樓前"];
+const landscapes = [
+  {name:stageNames[0], sky:"#a5a39d", haze:"#e1ddd0", water:"#505153", ridge:["#8c8b85","#666762","#414244"], moon:"#f2eadd"},
+  {name:stageNames[1]+" · 高路有三盞燈", sky:"#342f32", haze:"#777576", water:"#38393d", ridge:["#646164","#4e4c50","#2b2a2d"], moon:null},
+  {name:stageNames[2], sky:"#bbb9af", haze:"#e8e5d5", water:"#706e62", ridge:["#a09f95","#828171","#4a4a42"], moon:"#fff7dc"},
+  {name:stageNames[3], sky:"#202026", haze:"#62626e", water:"#3f414a", ridge:["#55555e","#44454d","#2b2d37"], moon:"#eae6dc"},
+  {name:stageNames[4], sky:"#858079", haze:"#c6bbae", water:"#55514c", ridge:["#8d867b","#6d675e","#4b463f"], moon:"#efe4d5"}
+];
+const $ = id => document.getElementById(id);
+const canvas = $("world");
+const ctx = canvas.getContext("2d");
+const track = document.querySelector(".track");
+const tracks = questions.map(() => {
+  const slot = document.createElement("span"), bar = document.createElement("i");
+  slot.append(bar);
+  track.append(slot);
+  return bar;
+});
+document.title = config.title;
+$("game-title").textContent = config.title;
+
+const W = canvas.width*2, H = canvas.height*2, PLAYER_X = 170, SPEED = 168;
+const JUMP_SPEED = 450;
+ctx.scale(.5,.5);
+const platforms = [{x:-180, width:610, y:333, lit:true}];
+const lengths = [196,170,226,181,210];
+const gaps = [55,71,60,80,67];
+const heights = [327,309,337,320,300,328];
+for (let i=0; platforms.at(-1).x < 30000; i++) {
+  const previous = platforms.at(-1);
+  platforms.push({x:previous.x+previous.width+gaps[i%gaps.length], width:lengths[i%lengths.length],
+    y:heights[i%heights.length], lit:false});
+}
+let landscapeIndex = 0;
+let state = "ready", camera = 0, elapsed = 0, collected = 0, responses = [];
+let y = platforms[0].y, velocity = 0, grounded = true, recovery = 0;
+let highRoute = [], support = platforms[0], bonusNotice = 0;
+let student = null, stageStats = [];
+let previousFrame = performance.now(), clockSecond = -1;
+const letters = "ABCD";
+
+function updateHud() {
+  const second = Math.floor(elapsed);
+  if (second !== clockSecond) {
+    $("clock").textContent = second+" / "+totalSeconds+" 秒";
+    clockSecond = second;
+  }
+  $("count").textContent = responses.length+" / "+questions.length;
+  $("lights").textContent = collected;
+  tracks.forEach((bar,i) => {
+    bar.style.width = Math.max(0,Math.min(100,(elapsed-i*10)*10))+"%";
+  });
+}
+
+function setState(mode) {
+  state = mode;
+  const cover = $("cover");
+  cover.hidden = mode !== "ready" && mode !== "paused";
+  $("student-form").hidden = mode !== "ready";
+  $("resume").hidden = mode !== "paused";
+  $("pause").disabled = mode !== "running" && mode !== "paused";
+  $("pause").textContent = mode === "paused" ? "繼續" : "暫停";
+  $("jump").disabled = mode !== "running";
+  if (mode === "paused") {
+    $("cover-title").textContent = "已暫停";
+    $("cover-text").textContent = "繼續後會從原處接着玩。";
+  } else if (mode === "ready") {
+    $("cover-title").textContent = "從湖邊跳上岳陽樓";
+    $("cover-text").textContent = live
+      ? "每玩 10 秒答一題。完成後，作答會記錄給發佈任務的老師。"
+      : "每玩 10 秒答一題。答完 "+questions.length+" 題即可結算，可下載學習報告。";
+  }
+}
+
+function resetRun() {
+  camera = elapsed = collected = velocity = recovery = landscapeIndex = 0;
+  responses = [];
+  stageStats = stageNames.map(() => ({lanterns:0,falls:0,highRoute:false}));
+  y = platforms[0].y;
+  grounded = true;
+  support = platforms[0];
+  highRoute = [];
+  bonusNotice = 0;
+  platforms.forEach((platform,i) => platform.lit = i === 0);
+  $("scene").textContent = landscapes[0].name;
+  updateHud();
+}
+
+async function post(url,payload) {
+  const response = await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const data = await response.json();
+  if (!response.ok) throw Error(data.error || "連線失敗，請再試一次。");
+  return data;
+}
+
+async function startGame() {
+  if (startPending) return;
+  startPending = true;
+  $("start").disabled = true;
+  $("start-status").hidden = true;
+  try {
+    if (live) {
+      const {id} = await post("/api/play/"+config.code+"/start",{group:student.group,seat:student.number});
+      attemptId = id;
+    }
+    resetRun();
+    resume();
+  } catch (error) {
+    $("start-status").textContent = error.message;
+    $("start-status").hidden = false;
+  } finally {
+    $("start").disabled = false;
+    startPending = false;
+  }
+}
+
+function resume() {
+  previousFrame = performance.now();
+  setState("running");
+  canvas.focus({preventScroll:true});
+}
+
+function jump() {
+  if (state === "running" && grounded) {
+    velocity = -JUMP_SPEED;
+    grounded = false;
+    support = null;
+  }
+}
+
+function step(dt) {
+  elapsed += dt;
+  const deadline = (responses.length+1)*10;
+  if (elapsed >= deadline-0.000001) {
+    elapsed = deadline;
+    updateHud();
+    openQuestion();
+    return;
+  }
+  camera += SPEED*dt;
+  const worldX = camera+PLAYER_X;
+  const surfaces = [...platforms, ...highRoute];
+  const underPlayer = surfaces.filter(p => worldX >= p.x && worldX <= p.x+p.width);
+  const lastY = y;
+  if (support && underPlayer.includes(support)) {
+    y = surfaceY(support,elapsed);
+  } else {
+    support = null;
+    velocity += 930*dt;
+    y += velocity*dt;
+    if (velocity >= 0) {
+      const crossed = underPlayer.filter(p => lastY <= surfaceY(p,elapsed-dt)+.5 && y >= surfaceY(p,elapsed));
+      support = crossed.sort((first,second) => surfaceY(first,elapsed)-surfaceY(second,elapsed))[0] ?? null;
+      if (support) {
+        y = surfaceY(support,elapsed);
+        velocity = 0;
+      }
+    }
+  }
+  grounded = Boolean(support);
+  for (const p of underPlayer) {
+    if (p.lit || p.kind === "raft") continue;
+    const lampY = surfaceY(p,elapsed)-45;
+    if (Math.abs(worldX-(p.x+p.width*.55)) >= 20 || Math.abs(y-24-lampY) >= 32) continue;
+    p.lit = true;
+    const isHighRoute = p.kind === "upper";
+    const lanterns = isHighRoute ? 3 : 1;
+    collected += lanterns;
+    stageStats[landscapeIndex].lanterns += lanterns;
+    if (isHighRoute) {
+      stageStats[landscapeIndex].highRoute = true;
+      bonusNotice = 1.5;
+    }
+  }
+  bonusNotice = Math.max(0,bonusNotice-dt);
+  recovery = Math.max(0,recovery-dt);
+  if (y > H+30) {
+    stageStats[landscapeIndex].falls++;
+    const target = platforms.find(p => p.x+p.width > worldX+105);
+    camera = Math.max(0,Math.max(worldX,target.x+24)-PLAYER_X);
+    y = target.y;
+    support = target;
+    velocity = 0;
+    grounded = true;
+    recovery = .85;
+  }
+  updateHud();
+}
+function openQuestion() {
+  setState("question");
+  const index = responses.length;
+  const question = questions[index];
+  $("quiz").dataset.index = index;
+  $("quiz-meta").textContent = "第 "+(index+1)+" / "+questions.length+" 題";
+  $("quiz-title").textContent = question.title;
+  $("prompt").textContent = question.stem;
+  $("feedback").hidden = true;
+  $("next").hidden = true;
+  $("options").replaceChildren();
+  question.choices.forEach((choice,i) => {
+    const button = document.createElement("button");
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = letters[i];
+    button.className = "option";
+    button.append(letter,document.createTextNode(choice));
+    button.addEventListener("click",() => answer(i));
+    $("options").append(button);
+  });
+  $("quiz").showModal();
+  $("quiz-title").focus();
+}
+
+async function answer(selected) {
+  const index = Number($("quiz").dataset.index);
+  if (responses.length !== index || answerPending) return;
+  const question = questions[index];
+  if (live) {
+    answerPending = true;
+    const buttons = [...$("options").children];
+    buttons.forEach(button=>button.disabled=true);
+    $("feedback").hidden = true;
+    try {
+      const result = await post("/api/attempt/"+attemptId+"/answer",{index,selected,stats:index===questions.length-1?stageStats:undefined});
+      question.answer = result.answer;
+      question.reason = result.reason;
+      selected = result.selected;
+    } catch (error) {
+      $("feedback").textContent = (error.message || "未能儲存答案。")+" 請再試一次。";
+      $("feedback").hidden = false;
+      buttons.forEach(button=>button.disabled=false);
+      buttons[selected].focus();
+      return;
+    } finally {
+      answerPending = false;
+    }
+  }
+  const correct = selected === question.answer;
+  responses.push({selected,correct});
+  [...$("options").children].forEach((button,i) => {
+    button.disabled = true;
+    if (i === question.answer) button.classList.add("good");
+    else if (i === selected) button.classList.add("bad");
+  });
+  $("feedback").textContent = (correct ? "答對了。 " : "正確答案是 "+letters[question.answer]+"。 ")+question.reason;
+  $("feedback").hidden = false;
+  $("next").textContent = responses.length === questions.length ? "查看結果" : "繼續闖關";
+  $("next").hidden = false;
+  $("next").focus();
+  updateHud();
+}
+
+function makeReport(correct,falls) {
+  const stages = stageStats.map((stage,i) =>
+    (i+1)+". "+stageNames[i]+"｜燈火 "+stage.lanterns+" 盞｜落水 "+stage.falls+" 次"
+      +(i === 1 ? "｜高路獎勵："+(stage.highRoute ? "取得（3 盞，已計入）" : "未取得") : ""));
+  const answers = responses.flatMap((response,i) => {
+    const question = questions[i];
+    return [
+      "第 "+(i+1)+" 題｜"+question.title+"｜"+(response.correct ? "答對" : "答錯"),
+      "題目："+question.stem,
+      "我的答案："+letters[response.selected]+" "+question.choices[response.selected],
+      "正確答案："+letters[question.answer]+" "+question.choices[question.answer],
+      "解析："+question.reason,
+      ""
+    ];
+  });
+  return [
+    "《"+config.title+"》學習報告",
+    "班別："+student.group+"　學號："+student.number,
+    "",
+    "【遊戲結果】",
+    "闖關完成｜遊玩 "+Math.round(elapsed)+" 秒（答題時間另計）",
+    "燈火 "+collected+" 盞｜落水 "+falls+" 次",
+    ...stages,
+    "",
+    "【作答結果】",
+    "已答 "+responses.length+" / "+questions.length+" 題｜答對 "+correct+" / "+questions.length+" 題（"+Math.round(correct/questions.length*100)+"%）",
+    "",
+    ...answers
+  ].join("\n");
+}
+
+function showResults() {
+  setState("result");
+  const correct = responses.filter(response => response.correct).length;
+  const falls = stageStats.reduce((total,stage) => total+stage.falls,0);
+  $("summary").textContent = student.group+" · "+student.number+" 號｜答對 "+correct+" / "+questions.length
+    +" 題 · 燈火 "+collected+" 盞 · 落水 "+falls+" 次";
+  $("report").value = makeReport(correct,falls);
+  $("report").scrollTop = 0;
+  $("report-status").textContent = live ? "本次作答已提交給教師。" : "";
+  $("result").showModal();
+  $("result-title").focus();
+}
+
+async function copyReport() {
+  const report = $("report");
+  try {
+    await navigator.clipboard.writeText(report.value);
+    $("report-status").textContent = "已複製學習報告。";
+  } catch {
+    report.focus();
+    report.select();
+    $("report-status").textContent = "已選取報告文字，可用裝置的複製功能，或按「下載文字檔」。";
+  }
+}
+
+function downloadReport() {
+  const filenameClass = student.group.replace(/[<>:"/\\|?*]/g,"_");
+  const file = new Blob(["\uFEFF",$("report").value],{type:"text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "闖關學習報告_"+filenameClass+"_"+student.number+".txt";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+  $("report-status").textContent = "已送出下載。";
+}
+
+function surfaceY(platform,time) {
+  if (platform.kind === "raft") return platform.y+Math.sin(time*3.4)*13;
+  return platform.y;
+}
+
+function setRainRoute() {
+  const entry = camera+PLAYER_X;
+  const base = platforms.find(p => p.x > entry+505);
+  highRoute = [
+    {kind:"raft", x:base.x-20, width:130, y:base.y-64, lit:true},
+    {kind:"upper", x:base.x+152, width:124, y:base.y-129, lit:false}
+  ];
+}
+
+function block(x,y,width,height,color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(Math.round(x/2)*2,Math.round(y/2)*2,width,height);
+}
+
+function wrap(value,size) {
+  return (value%size+size)%size;
+}
+
+function disc(x,y,radius,color) {
+  for (let row=-radius; row<=radius; row+=4) {
+    const half = Math.floor(Math.sqrt(radius*radius-row*row)/4)*4;
+    block(x-half,y+row,half*2+4,4,color);
+  }
+}
+
+function drawLandscape(scene,index) {
+  for (let row=0;row<75;row++) {
+    const color = row < 23 ? scene.sky : scene.haze;
+    block(0,row*4,W,4,color);
+    if (row >= 17 && row < 29) {
+      const step = 2+(29-row)*3;
+      for (let x=(row%2)*2;x<W;x+=step) block(x,row*4,2,2,row < 23 ? scene.haze : scene.sky);
+    }
+  }
+  if (scene.moon) disc(index === 3 ? 688 : 736,index === 3 ? 99 : 122,index === 3 ? 30 : 37,scene.moon);
+  for (let i=0;i<13;i++) {
+    const x = wrap(i*193-camera*.035,W+260)-100;
+    const y = 122+(i*37)%82;
+    block(x,y,42+i%4*14,2,scene.haze);
+    block(x+12,y-4,30+i%4*10,4,scene.haze);
+  }
+  scene.ridge.forEach((tone,layer) => {
+    for (let x=0;x<W;x+=6) {
+      const at = x+camera*(.083+layer*.05);
+      const broad = Math.abs(Math.sin(at*.003+layer))*55;
+      const narrow = Math.abs(Math.sin(at*.011+.4+layer))*39;
+      const y = Math.round((263+layer*22-broad-narrow)/6)*6;
+      block(x,y,6,304-y,tone);
+    }
+  });
+  block(0,292,W,H-292,scene.water);
+  block(0,292,W,4,scene.ridge[1]);
+  for (let i=0;i<75;i++) {
+    const x = wrap(i*167-camera*(.15+i%4*.06),W+150)-75;
+    const y = 301+i*43%146;
+    block(x,y,14+i%7*12,i%6===0?4:2,i%3===0?scene.ridge[0]:scene.ridge[2]);
+  }
+  if (index === 0 || index === 4) drawTower(index === 4 ? 766 : 805,index === 4 ? 292 : 250,index === 4 ? 4 : 2);
+  if (index === 1) drawRain();
+  if (index === 2 || index === 3) {
+    for (let i=0;i<11;i++) {
+      const x = wrap(i*198-camera*.42,W+100)-50;
+      const y = 347+i*37%101;
+      block(x,y-10,4,12,scene.ridge[2]);
+      block(x+5,y-17,4,19,scene.ridge[2]);
+      block(x-7,y-8,4,11,scene.ridge[2]);
+    }
+  }
+}
+
+function drawRain() {
+  for (let i=0;i<104;i++) {
+    const x = wrap(i*153-elapsed*104,W+30)-15;
+    const y = (i*73+elapsed*(260+i%3*80))%H;
+    const color = i%3 ? "#a0a0a4" : "#ddd9d2";
+    ctx.globalAlpha = i%3 ? .4 : .48;
+    for (let segment=0;segment<4+i%3;segment++) block(x-segment*2,y+segment*4,2,4,color);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawTower(x,y,unit) {
+  const stone = "#262526", tiles = "#181819", wall = "#444141", edge = "#75736b";
+  block(x-23*unit,y,46*unit,3*unit,stone);
+  for (let floor=0;floor<3;floor++) {
+    const width = 17-floor*3;
+    const base = y-floor*12*unit;
+    block(x-width*unit,base-8*unit,width*2*unit,8*unit,wall);
+    for (let window=-2;window<=2;window++) {
+      block(x+(window*(width-3)/2-1)*unit,base-6*unit,2*unit,4*unit,unit===4 ? "#dfbf83" : edge);
+    }
+    for (let step=0;step<5;step++) {
+      const half = width+6-step*4;
+      block(x-half*unit,base-(8+step)*unit,half*2*unit,unit,tiles);
+    }
+    block(x-(width+7)*unit,base-9*unit,3*unit,unit,edge);
+    block(x+(width+4)*unit,base-9*unit,3*unit,unit,edge);
+  }
+  block(x-unit,y-41*unit,2*unit,4*unit,tiles);
+}
+
+function drawLantern(x,y,isBonus) {
+  const lamps = isBonus ? [-16,0,16] : [0];
+  for (const offset of lamps) {
+    block(x+offset-6,y-8,12,16,"#32291f");
+    block(x+offset-4,y-4,8,10,"#f7cc73");
+    block(x+offset-2,y-2,4,6,"#fff3c4");
+    block(x+offset-2,y-12,4,4,"#312b24");
+  }
+}
+
+function drawPlatforms() {
+  for (const p of [...platforms,...highRoute]) {
+    const x = p.x-camera;
+    if (x+p.width < 0 || x > W) continue;
+    const top = surfaceY(p,elapsed);
+    const raft = p.kind === "raft";
+    block(x-2,top,p.width+4,14,"#171719");
+    block(x,top,p.width,4,raft ? "#e6ded0" : "#cecac0");
+    block(x+2,top+4,p.width-4,6,"#77736d");
+    for (let post=17;post<p.width-8;post+=raft?14:43) {
+      block(x+post,top+4,2,6,"#41403f");
+      if (!raft) {
+        block(x+post,top+14,6,20,"#29282a");
+        block(x+post+2,top+14,2,15,"#555253");
+      }
+    }
+    if (raft) {
+      block(x+9,top+15,p.width-18,3,"#a39c8e");
+      block(x+23,top+19,p.width-46,2,"#6e6862");
+    }
+    if (!p.lit) drawLantern(x+p.width*.55,top-45,p.kind === "upper");
+  }
+}
+
+const runner = [
+  "0001111000","0011111100","0111122200","0011122220",
+  "0001121200","0001222200","0033110000","0031111000",
+  "0311111110","3301110110","0001110100","0011111000"
+];
+function drawPlayer() {
+  const runFrame = Math.floor(elapsed*12)%4;
+  const airborne = !grounded;
+  const palette = ["transparent","#161619","#e6ded0","#c4bbaa"];
+  const x = PLAYER_X-18;
+  const top = y-56;
+  block(PLAYER_X-16,y-2,32,2,"#262527");
+  runner.forEach((row,line) => {
+    [...row].forEach((shade,column) => {
+      if (shade !== "0") block(x+column*4,top+line*4,4,4,palette[Number(shade)]);
+    });
+  });
+  const stride = state === "ready" ? 0 : [-10,0,9,0][runFrame];
+  block(PLAYER_X-9+(airborne?-6:stride),y-9,8,8,"#161619");
+  block(PLAYER_X+3+(airborne?6:-stride),y-(airborne?16:8),10,6,"#161619");
+  if (!airborne && state === "running") {
+    for (let i=0;i<3;i++) block(PLAYER_X-28-i*8,y-3-((runFrame+i)%3)*4,4,2,"#e3dfd2");
+  }
+}
+
+function draw() {
+  drawLandscape(landscapes[landscapeIndex],landscapeIndex);
+  drawPlatforms();
+  drawPlayer();
+  if (recovery > 0 || bonusNotice > 0) {
+    block(PLAYER_X-61,57,122,30,"#141415");
+    ctx.fillStyle = bonusNotice > 0 ? "#f7cc73" : "#efede8";
+    ctx.font="16px system-ui,sans-serif";ctx.textAlign="center";
+    ctx.fillText(bonusNotice > 0 ? "高路 ＋3" : "已回到平台",PLAYER_X,77);
+  }
+}
+
+function frame(now) {
+  const dt = Math.min(.05,Math.max(0,(now-previousFrame)/1000));
+  previousFrame = now;
+  if (state === "running") step(dt);
+  draw();
+  requestAnimationFrame(frame);
+}
+
+canvas.tabIndex = -1;
+canvas.addEventListener("pointerdown",jump);
+$("jump").addEventListener("click",jump);
+$("pause").addEventListener("click",() => {
+  if (state === "running") {
+    setState("paused");
+    $("resume").focus();
+  } else if (state === "paused") resume();
+});
+$("resume").addEventListener("click",resume);
+const studentClass = $("student-class");
+const studentNumber = $("student-number");
+for (const input of [studentClass,studentNumber]) {
+  input.addEventListener("input",() => input.setCustomValidity(""));
+}
+$("student-form").addEventListener("submit",event => {
+  event.preventDefault();
+  if (state !== "ready") return;
+  const group = studentClass.value.trim();
+  const number = studentNumber.value.normalize("NFKC").trim();
+  studentClass.setCustomValidity(group ? "" : "請輸入班別。");
+  studentNumber.setCustomValidity(/^[0-9]{1,3}$/.test(number) && Number(number)>0 ? "" : "請輸入 1 至 999 的學號。");
+  if (!event.currentTarget.reportValidity()) return;
+  student = {group,number};
+  startGame();
+});
+$("next").addEventListener("click",() => {
+  $("quiz").close();
+  if (responses.length === questions.length) showResults();
+  else {
+    const nextLandscape = Math.floor(responses.length/questionsPerScene);
+    if (nextLandscape === 1 && landscapeIndex !== 1) setRainRoute();
+    landscapeIndex = nextLandscape;
+    $("scene").textContent = landscapes[landscapeIndex].name;
+    resume();
+  }
+});
+$("replay").addEventListener("click",() => {
+  $("result").close();
+  setState("ready");
+  startGame();
+});
+$("copy-report").addEventListener("click",copyReport);
+$("download-report").addEventListener("click",downloadReport);
+$("change-student").addEventListener("click",() => {
+  $("result").close();
+  student = null;
+  attemptId = null;
+  $("start-status").hidden = true;
+  $("student-form").reset();
+  $("report").value = "";
+  $("summary").textContent = "";
+  resetRun();
+  setState("ready");
+  studentClass.focus();
+});
+for (const id of ["quiz","result"]) $(id).addEventListener("cancel",event => event.preventDefault());
+document.addEventListener("keydown",event => {
+  if (state === "running" && ["Space","ArrowUp"].includes(event.code)
+      && (event.code === "ArrowUp" || !(event.target instanceof HTMLButtonElement))) {
+    event.preventDefault();
+    if (!event.repeat) jump();
+  }
+  if (state === "question" && !event.repeat && /^[1-4a-d]$/i.test(event.key)) {
+    const key = event.key.toUpperCase();
+    const index = letters.includes(key) ? letters.indexOf(key) : Number(key)-1;
+    const option = $("options").children[index];
+    if (option && !option.disabled) option.click();
+  }
+});
+document.addEventListener("visibilitychange",() => {
+  if (document.hidden && state === "running") setState("paused");
+});
+setState("ready");
+updateHud();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
