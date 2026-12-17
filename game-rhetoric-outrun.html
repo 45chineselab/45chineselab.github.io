@@ -1,0 +1,1321 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>警匪逃亡｜修辭飆車</title><style>*{box-sizing:border-box}body{margin:0;background:#0b0b23;color:#fff;font:700 16px "Noto Sans CJK TC",sans-serif;user-select:none}#app{position:relative;width:100%;height:100dvh;overflow:hidden;max-width:200vh;margin:auto}canvas,#home,#race,#modal{position:absolute;inset:0;width:100%;height:100%}canvas{image-rendering:pixelated}button,input{color:white;border:0;font:inherit;border-radius:5px;padding:.65em .95em;background:#262046;cursor:pointer}button:hover{filter:brightness(1.22)}button:active{transform:translateY(2px)}button:focus-visible,input:focus{outline:2px solid cyan}#home{background:linear-gradient(90deg,#100c2bfa,#160b36d9 32%,transparent 64%);display:flex;align-items:center;padding-left:7%;overflow:auto}.brand{position:absolute;top:5%;font-size:clamp(12px,2vh,18px);letter-spacing:.1em;display:flex;align-items:center;gap:.7em}.brand span,.sub,#place{color:#62ffed}.brand i{display:inline-block;width:3em;height:1.5em;background:repeating-conic-gradient(white 0 25%,transparent 0 50%) 0 0/1em 1em;transform:skew(-14deg)}section{width:min(38vw,53vh);margin-top:5vh}h1{margin:0;font-size:min(8.5vw,11.85vh);line-height:1.05;font-weight:1000;letter-spacing:.01em;transform:skew(-10deg);color:#fffce8;text-shadow:0 .045em #dc2858,.045em .09em #751440,.075em .12em #0b0822;-webkit-text-stroke:.035em}h1 b{color:#ffdd48}.sub{font:bold italic min(2.5vw,3.4vh) sans-serif;letter-spacing:.15em;margin:1.1em 0 .5em}.info,.prefs,.fields{font-size:min(1.35vw,2vh);color:#eee6ff}.fields,.prefs{display:flex;gap:.7em;margin:2vh 0}.fields label,.prefs button{flex:1;min-width:0}input{margin-top:.4em;display:block;width:100%;background:#110d2bcc;border:1px solid #8d86b7;user-select:text}#play,.main{background:#ffdc44;color:#211433;box-shadow:0 5px #eb6041;font-weight:900}#play{font-size:min(2.2vw,3.4vh);width:100%;letter-spacing:.13em;padding:.5em}strong{float:right;font-style:italic}.prefs button{padding:.6em .1em;background:#2c2448ed}
+[hidden]{display:none!important}#race{touch-action:none}header{position:absolute;top:0;width:100%;background:linear-gradient(#0b0a21,#14112df7);padding:5px 2% 9px;z-index:2;text-align:center}.status,#dash{display:flex;align-items:center;justify-content:space-between;font-size:clamp(12px,2.2vh,21px);font-variant-numeric:tabular-nums}.status button{font-size:.8em;padding:.35em .7em}.status b,#speed,#points{color:#ffdf4b}#lives{color:#ff4166;letter-spacing:2px}#time{min-width:4em}#q{font-size:clamp(16px,3.1vh,31px);margin:.18em 0 .3em}#answers{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;font-size:clamp(15px,2.6vh,26px)}#answers div{display:flex;background:#302a55;align-items:center;padding:.26em .5em;border-radius:4px;gap:.6em;text-align:left}#answers b{color:#53ffea}#answers .on,#answers .on b{background:#ffe054;color:#17112d}#bar{position:absolute;bottom:0;height:4px;left:0;background:#43f7de}#touch{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:0 3% 7vh}#touch div{color:#fff9;font-size:4vh;border:2px solid #ffffff70;padding:.1em .8em;background:#0c0b2277;border-radius:10px}#dash{position:absolute;bottom:0;width:100%;background:#100c26de;padding:.55em 3%;pointer-events:none}#gap{color:#ff96ae}#note,#count{position:absolute;top:26%;left:50%;transform:translateX(-50%);background:#111431f2;padding:.5em 1em;max-width:95%;width:max-content;font-size:clamp(14px,2.5vh,24px);border-radius:5px;pointer-events:none}#count{top:40%;background:none;color:#ffde46;text-shadow:.04em .06em #ce2454;font:1000 italic 15vh sans-serif}#modal{background:#0e0924bb;display:grid;place-items:center;z-index:5}article{max-height:92dvh;width:min(94%,740px);overflow:auto;background:#15132f;border:2px solid #646299;border-radius:12px;padding:clamp(15px,3vw,34px);user-select:text;line-height:1.65}article button{margin:4px;padding:.5em .7em}article h2{margin:0;color:#ffdf4b}article h3{color:#63fff1}article p{white-space:pre-line}article section{width:auto;margin:14px 0;padding:14px;background:#272147;border-left:4px solid #63ffd7}article .bad{border-color:#ff5573}article small{color:#dad5f8}#race.hit{box-shadow:inset 0 0 55px red}
+@media(max-aspect-ratio:1/1){#home{background:linear-gradient(#140d3066,transparent 44%,#0f0a25 52%);display:block;padding:0}.brand{top:2%;left:5%}section{width:86%;margin:0 auto;padding-top:52dvh}h1{position:absolute;top:7%;left:6%;font-size:min(11vw,6.3vh)}.sub{position:absolute;left:6%;top:20%;font-size:min(3.6vw,2vh)}.info,.fields,.prefs{font-size:min(3.8vw,2.1vh)}#play{font-size:2.7vh}#answers{grid-template-columns:1fr 1fr;font-size:clamp(13px,3.8vw,20px)}#answers div{padding:.35em}#q{font-size:clamp(16px,4.5vw,23px)}.status,#dash{font-size:clamp(11px,3.2vw,17px)}#note{top:27%}#combo:empty{display:none}}
+@media(max-height:510px) and (orientation:landscape){.brand{top:2%}.prefs,.fields,.info{font-size:2.6vh}section{margin-top:8vh}.fields,.prefs{margin:1.8vh 0}.sub{margin:.8em 0 .2em}header{padding:1px 1% 5px}#answers,#q{font-size:clamp(12px,3.65vh,17px)}#answers div{padding:2px 4px}#note{top:29%}.status button{padding:.15em .6em}#dash{padding:.19em 3%}}
+@media(max-aspect-ratio:1/1){#note{top:max(24%,var(--edge,0px))}.sub{top:21%}}
+#note{top:max(var(--edge,0px),23%)}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:13/10){.fields,.info,.prefs{font-size:1.65vw}}
+</style>
+<body><main id="app">
+<canvas id="road"></canvas>
+<div id="home">
+<div class="brand"><i></i> 港澳街機廳　<span>ARCADE  86</span></div>
+<section><h1>警匪逃亡<br><b>修辭飆車</b></h1><div class="sub">RHETORIC OUTRUN</div>
+<div class="info">10 道修辭題　 /　每題 15 秒　 /　3 次機會</div>
+<div class="fields"><label>班別<input id="group" placeholder="例　高二甲" maxlength="12"></label><label>學號<input id="num" placeholder="例　08" inputmode="numeric" maxlength="8"></label></div>
+<button id="play">開始遊戲 <strong>❯❯</strong></button>
+<div class="prefs"><button id="help">遊戲說明</button><button data-m>音樂 開</button><button data-s>音效 開</button></div></section></div>
+<div id="race" hidden>
+<header><div class="status"><b id="progress"></b><span id="lives"></span><span id="points"></span><span id="combo"></span><button data-m></button><button data-s></button><b id="time"></b></div><div id="q"></div><div id="answers"></div><div id="bar"></div></header>
+<div id="touch"><div>◀</div><div>▶</div></div>
+<div id="dash"><b id="speed"></b><span id="place"></span><b id="gap"></b></div><div id="note" hidden></div><div id="count"></div></div>
+<div id="modal" hidden><article id="panel"></article></div>
+</main><script>
+const $=id=>document.getElementById(id),canvas=$('road');let c=canvas.getContext('2d',{alpha:false}),{sin,cos,PI,abs,floor,round,min,max}=Math
+let W,H,unit,portrait
+const clamp=(v,a=0,b=1)=>max(a,min(b,v)),smooth=v=>(v=clamp(v),v*v*(3-2*v)),rand=n=>((sin(n*34.47+1)*41533)%1+1)%1
+function resize(){
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ portrait=w<h*1.1; W=canvas.width=min(960,max(360,round(w*.78))); H=canvas.height=min(820,round(W*h/w));unit=min(W/640,H/320);c.imageSmoothingEnabled=false
+}
+new ResizeObserver(resize).observe(canvas)
+function rect(f,x,y,w,h){c.fillStyle=f;c.fillRect(round(x),round(y),round(w),round(h))}
+function poly(f,...p){c.fillStyle=f;c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(round(p[i]),round(p[i+1]));c.closePath();c.fill()}
+function line(f,x,y,X,Y,w=1){c.lineWidth=w;c.strokeStyle=f;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
+function label(str,x,y,size,color='white',limit=W){c.textAlign='center';c.fillStyle=color;c.font='900 '+size+'px sans-serif';c.fillText(str,x,y,limit)}
+function gradient(y,h,...colors){let g=c.createLinearGradient(0,y,0,y+h);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+function sprite(w,h,draw){let old=c,b=document.createElement('canvas');b.width=w;b.height=h;c=b.getContext('2d');draw();c=old;return b}
+function place(b,x,y,width){let h=width*b.height/b.width;c.drawImage(b,round(x-width/2),round(y-h),round(width),round(h))}
+const ink='#120e2f',cream='#fffbd3',pink='#ff386e',aqua='#51ffff'
+function vehicle(police,flash){return sprite(112,56,()=>{
+ let r=police?'#fcf5dd':'#fc263c',d=police?'#393e69':'#941337',l=police?'#a8bede':'#ff7358'
+ rect('#100a22',4,49,104,6)
+ for(let i of [9,87]){rect('#09071a',i,36,16,20);rect('#372646',i+1,47,2,6)}
+ poly(ink,4,29,18,22,30,6,35,4,77,4,82,6,94,22,108,29,106,49,6,49)
+ poly(r,6,29,20,22,31,7,36,5,76,5,81,7,92,22,106,29,104,46,8,46)
+ poly('#231638',24,22,34,7,78,7,88,22)
+ poly('#575282',28,18,35,8,77,8,83,17)
+ poly('#fc95a1',32,13,35,8,76,8,78,11,49,11)
+ poly('#9591b7',36,17,48,9,54,9,43,17)
+ for(let x of [37,64])rect(ink,x,14,11,7)
+ for(let i=0;i<2;i++){c.save();if(i){c.translate(112,0);c.scale(-1,1)}
+ rect(ink,1,18,12,5);rect(r,2,18,10,3);rect(d,11,21,7,3)
+ poly(l,8,28,21,22,32,22,24,26)
+ rect(cream,12,26,10,1);rect(d,8,31,4,13);c.restore()}
+ rect(ink,10,30,92,12);rect(d,10,42,92,4);rect(ink,9,46,94,5)
+ if(!police){rect(d,19,23,74,6);for(let j=0;j<3;j++)rect(ink,26,23+j*2,60,1)
+ rect(ink,12,19,88,4);rect(r,11,18,90,2);rect('#ffb479',13,18,86,1)
+ for(let i of [16,89])rect(ink,i,21,6,6)}
+ for(let x of [13,26,75,88]){rect('#8c173a',x,32,11,7);rect('#ff3341',x+1,32,9,6);rect('#ffbb55',x+2,33,7,2);rect('#ff5a31',x+1,40,9,1)}
+ rect('#e8dcbb',46,33,20,7);label(police?'POLICE':'R • 86',56,39,6,ink)
+ rect(l,12,43,88,1)
+ for(let x of [15,24,81,90]){rect('#9789a5',x,46,7,5);rect('#140f29',x+1,47,5,3)}
+ if(police){rect(ink,35,0,42,6);rect(flash?'#fff':'red',36,0,17,5);rect(flash?'#087aff':aqua,59,0,17,5);rect(flash?'#ff1654':'#1ccaff',26,8,60,2)}
+})}
+const car=vehicle(false),cops=[vehicle(true,true),vehicle(true,false)]
+const palm=sprite(88,124,()=>{
+ for(let i=0;i<90;i++){let x=36+10*sin(i/45);rect('#341942',x,34+i,4+i/27,1);rect(i%6?'#a64b4b':'#653052',x,34+i,2,1)}
+ for(let j=0;j<10;j++){let dir=j%2?1:-1,a=floor(j/2)
+ for(let i=0;i<36;i++){let x=38+dir*i*(1.04-a*.17),y=34-i*(.65+a*.39)+i*i*.031+a*6
+ rect('#102442',x,y,4,5+i%4);rect(a%2?'#168075':'#155967',x,y,3,3+i%3);rect('#74dc94',x,y,2,1)}}
+})
+function tower(i,night){return sprite(48,120,()=>{
+ let neon=[pink,aqua,'#ffc451'][i%3]
+ rect('#242047',6,8,35,112);rect('#544274',11,4,24,5);rect(ink,17,0,1,7);rect(pink,17,0,1,2)
+ rect(night?'#342463':'#8c79a0',7,9,23,111)
+ for(let y=12;y<117;y+=6)for(let x=9;x<40;x+=5)rect(rand(i+x*y)>.57?neon:'#252951',x,y,3,3)
+ rect(neon,29,8,1,112);rect(neon,6,8,34,1)
+ rect(ink,2,30,16,53);rect(neon,3,31,14,51);rect('#301541',4,32,12,49)
+ Array.from(['海景酒店','霓虹冰室','夜市茶樓','金海戲院'][i%4]).forEach((v,n)=>label(v,10,43+n*12,11,neon))
+})}
+const towers=Array.from({length:8},(_,i)=>tower(i,i>=4))
+const scenes=['海旁公路','城中大道','霓虹商街','跨海大橋','行車隧道','山間公路','黃昏海岸','深夜街道']
+function sky(y,t,night,sunset,home){
+ let u=unit,x=home?W*.735:W*(.6+.13*sin(t*.087)),radius=(home?71:34)*u
+ rect(gradient(0,y,'#211350','#873a97','#ff5682','#ffac68'),0,0,W,y+1)
+ c.globalAlpha=(1-sunset)*(1-night);rect(gradient(0,y,'#1578d5','#60ddfb','#ffefb6'),0,0,W,y+1)
+ c.globalAlpha=night;rect(gradient(0,y,'#0c0935','#34257e','#da538d'),0,0,W,y+1);c.globalAlpha=1
+ for(let i=0;i<85;i++)rect('#ffffff99',rand(i)*W,rand(i+33)*y,1,1)
+ let cy=home?y-radius*.94:y-radius*1.26
+ for(let j=-round(radius);j<radius;j++){let a=Math.sqrt(max(0,radius*radius-j*j));if(j<0||j%max(3,round(u*6))>j/radius*3)rect(j<0?'#fff78e':'#ffcb62',x-a,cy+j,2*a,1)}
+ for(let i=0;i<25;i++){let a=(rand(i+45)*1.3*W+t*1.8)%(1.3*W)-W*.2,b=y*(.15+rand(i)*.68);rect('#ffc1b655',a,b,rand(i+81)*95*u,2*u);rect('#fff7ce55',a+9,b-2*u,31*u,2*u)}
+ for(let i=0;i<W;i+=3){let k=i/unit+sin(t*.16)*45;rect('#504481',i,y,3,-(14+9*sin(k*.04)+5*sin(k*.09)+2*sin(k*.29))*unit)}
+ for(let i=0;i<65;i++){
+ let a=round(((i/65+sin(t*.18)*.054+1)%1)*W),h=(8+rand(i)**3*(home?75:40))*u,w=W/56
+ rect('#292253',a,y-h,w,h);rect('#634282',a,y-h,w*.24,h);rect('#302357',a+2,y-h-4,w*.55,5)
+ for(let j=4;j<h;j+=5)rect(j%3?'#fc927e':'#52d1eb',a+3,y-j,w*.36,2)
+ }
+ rect(gradient(y,H-y,'#2c96c1','#292865','#190f3a'),0,y,W,H-y)
+ for(let i=0;i<120;i++)rect(i%3?'#fc9fa888':'#9ae9ff99',rand(i)*W,y+rand(i+32)*H*.2,rand(i+60)*25,1)
+}
+function bridge(y){
+ for(let x of [W*.54,W*.89]){let a=unit*83
+ for(let i=-5;i<=5;i++)line('#ffb997',x,y-a,x+i*a*.31,y+4,unit)
+ rect(ink,x-3*unit,y-a-6,6*unit,a+12);rect(pink,x-2*unit,y-a-8,4*unit,3)}
+ rect(ink,0,y+3,W,6*unit);rect('#ffd796',0,y+3,W,unit)
+}
+function police(x,y,w,t){
+ let i=floor(t*5)%2;place(cops[i],x,y,w)
+ c.save();c.globalCompositeOperation='lighter'
+ let a=x+(i?-.1:.1)*w,b=y-w*.48,g=c.createRadialGradient(a,b,0,a,b,w*.31)
+ g.addColorStop(0,i?'#ff1747':'#008dff');g.addColorStop(1,'#00000000');rect(g,a-w*.31,b-w*.31,w*.62,w*.62);c.restore()
+}
+function titleScene(t){
+ let y=H*(portrait?.35:.54);sky(y,t*.1,0,1,true);bridge(y)
+ place(palm,W*.965,y+H*.11,unit*149)
+ let base=y+H*.105
+ rect(ink,0,base-7,W,10);rect('#e57391',0,base-6,W,2)
+ rect(gradient(base,H-base,'#592858','#231438','#090d20'),0,base,W,H-base)
+ for(let i=0;i<48;i++){let a=(rand(i)+t*.28)%1;rect(i%3?'#f4697933':'#b374f755',W*rand(i+9),base+a*a*(H-base),-a*W*.25,1+a*2)}
+ for(let i=0;i<6;i++)poly('#ffbc88',W*(i*.38-.6),H,W*(i*.38-.57),H,W*(.54+i*.04),base)
+ let x=W*(portrait?.62:.731),b=H*(portrait?.46:.852),w=min(W*.49,unit*304)
+ police(x-w*.51,b-w*.12,w*.44,t);place(car,x,b+sin(t*10)*.8,w)
+}
+const cone=sprite(22,26,()=>{rect(ink,0,22,22,4);poly('#ff631d',2,22,10,1,12,1,20,22);rect(cream,7,9,8,4);rect(cream,5,17,12,3)})
+const coin=sprite(20,22,()=>{for(let i=0;i<4;i++){c.fillStyle=['#993611','#ff9d00','#ffff79','#ffb71a'][i];c.beginPath();c.ellipse(10,11,10-i,11-i,0,0,7);c.fill()}rect('#ffe96d',7,5,5,12);rect(cream,6,4,3,6)})
+function strip(a,b,l,r,f,L=l,R=r){poly(f,a.x+l*a.w,a.y,a.x+r*a.w,a.y,b.x+R*b.w,b.y,b.x+L*b.w,b.y)}
+function render(t){
+ let u=unit,scene=clamp(t/18.75,0,7.99),s=floor(scene),h=H*(portrait?.337:.38),base=H*.802
+ let dusk=smooth((scene-5.6)*2),night=smooth(scene-1.25)*(1-smooth(scene-2.6))+smooth(scene-6.5)
+ let tunnel=smooth((scene-3.88)*6)*(1-smooth((scene-4.86)*6))
+ let age=t-last+(mode==="finish"?anim:0),rem=15*(results.length+1)-t,split=rem<=10&&rem>=0&&results.length<quiz.length,exit=age<2.35&&results.length>0
+ let fork=split?rem*.58:exit?-age*.58:100,turn=sin(travel*.47)*.49+sin(travel*.93)*.18
+ let track=portrait?.499:.474,cam=.18*follow,old=lane-1.5,spread=exit?smooth(age/2.35):1
+ let focus=exit?old*.5*(1+age*.74)*smooth(age/.87):0
+ let shake=max(0,bump-t)*u*5*sin(t*94)
+ h+=H*.045*sin(travel*.61)
+ c.save();c.translate(shake,0)
+ sky(h,travel,night,dusk,false)
+ if(s===3)bridge(h-4)
+ if(scene>4.8&&scene<6.22){
+ c.globalAlpha=smooth((scene-4.8)*5)*(1-smooth((scene-5.92)*3.34))
+ for(let i=0;i<W;i+=3){
+ let k=i/unit+sin(travel*.14)*58
+ let m=H*(.12+.056*sin(k*.027)+.019*sin(k*.093)+.04*cos(k*.014))
+ rect('#266269',i,h-m,3,m+H*.09)
+ let r=H*(.08+.055*sin(k*.038+2)+.024*cos(k*.084))
+ rect('#215347',i,h-r,3,r+H*.09);rect('#598766',i,h-r,3,4)
+ }c.globalAlpha=1
+ }
+ if(tunnel>0){c.globalAlpha=tunnel;rect('#151232',0,0,W,H);for(let j=12;j>0;j--){let w=W*j/12;rect(j%2?'#47386a':'#39315c',W/2-w*.5,h-w*.56,w,w*1.12)}rect('#191427',W*.42,h-W*.08,W*.16,W*.16);c.globalAlpha=1}
+ function at(z){
+ let p=1/(1+z),d=max(0,1-p),curve=turn*d*d*(split?.42+.58*smooth((rem-4)/6):exit?.42+.58*spread:1)
+ let y=h+(base-h)*p+H*.093*sin(travel*.78+z*.32)*p*d*3
+ if(z<0)y=base+H*.52*(p-1)
+ let w=W*track*p
+ return {x:W*(.5+curve)-w*(cam+focus),y,w,p,z}
+ }
+ let land=smooth((scene-.85)*6)*(1-smooth((scene-2.86)*7))+tunnel+smooth((scene-4.9)*7)*(1-smooth((scene-5.82)*5))+smooth((scene-6.83)*6)
+ let parts=[],lastP=at(-.39),steps=lowPower?88:135
+ for(let i=1;i<=steps;i++){
+ let z=1/(1/.61-(1/.61-1/12)*i/steps)-1,b=at(z)
+ parts.push([lastP,b]);lastP=b
+ }
+ function branch(p,k){
+ let dz=max(0,p.z-fork),grow=exit?smooth((age+p.z/.58)/2.35)*smooth(age/.42):0
+ let offset=(k-1.5)*.5*(1+dz*(1.276+.81*smooth(rem/10)*(exit?0:1))*smooth((10-rem)*2+Number(exit)))
+ if(exit&&k!==lane)offset+=Math.sign(k-lane)*grow*5
+ if(exit&&k===lane)offset=focus+(offset-focus)*(1-spread)*(1-.85*smooth(p.z/2)*smooth(age/.62))
+ return {...p,x:p.x+p.w*offset,w:p.w*(.25+.75*grow*(k===lane))}
+ }
+ let start=at(0),playerX=start.x+start.w*pos
+ if(exit){let b=branch(start,lane);playerX=b.x+b.w*pos}
+ for(let i=parts.length-1;i>=0;i--){
+ let [a,b]=parts[i],band=floor((travel+a.z)*8),stripe=band%2===0
+ if(a.y<b.y)continue
+ 
+ 
+ if(land>0){c.globalAlpha=min(1,land);rect(scene>=4.9&&scene<6.1?(stripe?'#408551':'#468f55'):(stripe?'#362454':'#322150'),0,b.y,W,a.y-b.y+1);c.globalAlpha=1}
+ let isFork=a.z>=fork
+ for(let j=0;j<(isFork?4:1);j++){
+ let A=isFork?branch(a,j):a,B=isFork?branch(b,j):b
+ if(A.x-A.w>W+10||A.x+A.w< -10)continue
+ let glow=exit&&j===lane&&right&&age<1.35
+ strip(A,B,-1.055,1.055,stripe?'#f54663':'#fff3bd')
+ strip(A,B,-1,1,glow?(stripe?'#13937f':'#178171'):night>.5||tunnel>.5?(stripe?'#39365b':'#353154'):(stripe?'#646285':'#605e80'))
+ for(let k of [-1,1])strip(A,B,k*.945,k*.968,glow?aqua:cream)
+ if((!isFork||exit&&j===lane&&spread>.48)&&band%4<2)for(let k of [-.5,0,.5])strip(A,B,k-.009,k+.009,'#fff1cc')
+ }
+ if((!isFork||exit&&spread>.85)&&band!==floor((travel+b.z)*8)&&a.z>-.12){
+ if(isFork){a={...a,x:a.x+focus*a.w}}
+ let p=a.p*u
+ for(let k of [-1,1]){
+ let x=a.x+k*a.w*1.17
+ if(tunnel>.05||s===3){
+ c.globalAlpha=s===3?1:tunnel
+ if(band%3===0){rect('#242042',x,a.y-156*p,6*p,156*p);rect('#ffdb8d',x,a.y-156*p,-k*42*p,5*p)
+ if(s===3)line(cream,x,a.y-156*p,x+k*85*p,a.y,2*p)}
+ c.globalAlpha=1
+ }else if(band%4===0){
+ let zone=floor(min(7,scene+max(0,a.z)*.05)),city=[1,2,7].includes(zone)||zone===0&&k===1
+ place(city?towers[abs(band/4)%4+(night>.4?4:0)]:palm,x+k*p*(city?49:20),a.y,(city?110:87)*p)}
+ rect(stripe?'#ff6272':cream,a.x+k*a.w*1.08,a.y-11*p,4*p,12*p)
+ }}
+ }
+ for(let it=items.length-1;it>=0;it--){
+ let item=items[it]
+ let z=(item.time-t)*.87
+ if(item.hit||z<0||z>5||exit&&age<1.35)continue
+ let a=at(z);if(exit)a=branch(a,lane);place(item.gold?coin:cone,a.x+a.w*item.x,a.y,unit*a.p*(item.gold?29:36))
+ }
+ if(split){
+ c.globalAlpha=.15+.85*smooth((10-rem)*2)
+ let a=at(fork),sz=clamp(.39+a.p*1.15,.4,1),width=min(W*.238,max(92*u,W*.188)*sz),cy=max(h*.38,a.y-H*.32*a.p-22*u)
+ let spacing=max(width*1.02,a.w*.5),mid=clamp(a.x,width*.5+spacing*1.5,W-width*.5-spacing*1.5)
+ for(let i=0;i<4;i++){
+ let x=mid+(i-1.5)*max(width*1.02,a.w*.5),ax=a.x+(i-1.5)*.5*a.w
+ let active=which()===i,f=active?'#ffe762':cream,fg=active?ink:'white',bh=(rem<=5?max(40,42*u):max(26,24*u))*sz
+ line(ink,ax-.22*a.w,a.y,x-width*.45,cy,2);line(cream,ax-.22*a.w,a.y,x-width*.45,cy,1)
+ rect(ink,x-width/2-2,cy-bh/2-2,width+4,bh+4);rect(f,x-width/2,cy-bh/2,width,bh);rect(active?f:'#006453',x-width/2+2,cy-bh/2+2,width-4,bh-4)
+ let str=quiz[results.length].options[i],long=str.length>6
+ label('ABCD'[i],x,cy+bh*(rem>5?.26:-.087),bh*(rem>5?.78:.39),fg)
+ if(rem<=5){let lines=long?[str.slice(0,Math.ceil(str.length/2)),str.slice(Math.ceil(str.length/2))]:[str]
+ lines.forEach((l,n)=>label(l,x,cy+bh*(long?.16+.25*n:.34),bh*(long?.253:.395),fg,width-5))}
+ }c.globalAlpha=1}
+ let carW=min(W*.19,114*u)*(exit?1-.22*sin(PI*spread):1)
+ if(t<boost)for(let j=0;j<18;j++){let x=rand(j)*W;if(abs(x-W*.5)>W*.29)line('#fff7b799',x,H,x*.74+W*.13,H*(.62+rand(j+floor(t*12))*.38),2)}
+ let escape=mode==="finish"&&life?smooth(anim/2.1):0
+ c.save();c.translate(playerX+(W*.5-playerX)*escape,base-H*.37*escape);c.scale(1-.92*escape,1-.92*escape);c.rotate(velocity*.037+max(0,skid-t)*sin(t*24)*.22)
+ place(car,0,0,carW);c.restore()
+ let end=mode==='finish'?anim:0,catching=mode==='caught'||mode==='finish'&&!life
+ if(mode==='finish'&&life){
+ let yy=H*(.35+.67*smooth(anim/1.65)),sq=12*u*(1+anim)
+ if(anim<1.65){rect(ink,0,yy,W,sq*2);for(let j=0;j<W/sq;j++)rect(cream,j*sq,yy+j%2*sq,sq,sq)}
+ if(anim>1.1)label(streak===10?'完美逃亡':'成功逃亡',W/2,H*.51,44*u,'#ffe153',W*.92)
+ }
+ let w=min(W*.34,165*u),y=H+w*(.04+distance/405)-(portrait?36:8)*unit+H*end
+ if(catching){for(let k of [-1,1])police(W*.5+k*W*(.38-.19*smooth(anim)),H*(1.13-.25*smooth(anim)),w*.89,t+anim)}
+ else police(W*.5+sin(travel)*W*.08,y,w,t)
+ c.restore()
+}
+
+</script><script>
+let ac,music=true,sound=true,master,fx,engine,siren,sirenGain,beat=0,clock
+function oscillator(type,hz,out,vol){
+ let o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz;g.gain.value=vol;o.connect(g);g.connect(out);o.start();return [o,g]
+}
+function tone(hz,len=.15,type='square',vol=.055,out=fx,to=hz,delay=0){
+ let [o,g]=oscillator(type,hz,out,0),a=ac.currentTime+delay
+ g.gain.setValueAtTime(vol,a);g.gain.exponentialRampToValueAtTime(.0001,a+len)
+ o.frequency.setValueAtTime(hz,a);o.frequency.exponentialRampToValueAtTime(to,a+len)
+ if(type==='sine'&&out===master){let [m]=oscillator('sine',hz*2,o.frequency,hz*.48);m.stop(a+len)}
+ o.stop(a+len)
+}
+function tune(){
+ let j=beat++%64,n=[45,41,48,43][floor(j/16)],hz=v=>440*2**((v-69)/12)
+ if(j%4===0)tone(160,.22,'sine',.18,master,38)
+ if(j%8===4)tone(286,.13,'triangle',.1,master,77)
+ if(j%2)tone(7450,.049,'square',.013,master,4000)
+ if(j%4!==1)tone(hz(n+(j%4===2?12:0)),.21,'sawtooth',.05,master)
+ let k=[12,19,22,24,0,27,24,19,17,0,19,24,22,19,15,0][j%16]
+ if(k)tone(hz(n+k+(j>31?2:0)),.25,'sine',.091,master)
+}
+function audioStart(){
+ if(!window.AudioContext)return
+ if(!ac){ac=new AudioContext();master=ac.createGain();fx=ac.createGain();master.connect(ac.destination);fx.connect(ac.destination)
+ ;[engine]=oscillator('sawtooth',42,fx,.032);[siren,sirenGain]=oscillator('sine',510,fx,.03)}
+ ac.resume();syncAudio();tone(40,1.3,'sawtooth',.12,fx,190);clearInterval(clock);clock=setInterval(tune,117)
+}
+function syncAudio(){
+ for(let e of document.querySelectorAll('[data-m]'))e.textContent='音樂 '+(music?'開':'關')
+ for(let e of document.querySelectorAll('[data-s]'))e.textContent='音效 '+(sound?'開':'關')
+ if(ac){master.gain.value=+music;fx.gain.value=+sound}
+}
+function soundFrame(t){
+ if(!ac)return
+ engine.frequency.value=31+speed*.35+sin(t*28)*2;siren.frequency.value=620+sin(t*6)*205;sirenGain.gain.value=.005+.055*clamp(1-distance/108)
+}
+function cue(name){
+ if(!ac)return
+ let seq={coin:[1240,1680],yes:[660,830,990],no:[290,198,110],win:[523,659,784,1046,1318,1568],fail:[440,415,392,311,220,110],tick:[550],go:[1100]}[name]
+ if(seq)seq.forEach((h,i)=>tone(h,.24,'square',.064,fx,h,i*.106))
+ if(name==='hit'||name==='no')tone(name==='hit'?190:1700,.45,'sawtooth',.105,fx,55)
+ if(name==='yes')tone(85,.62,'sawtooth',.07,fx,260)
+}
+for(let e of document.querySelectorAll('[data-m]'))e.onclick=()=>{music=!music;syncAudio()}
+for(let e of document.querySelectorAll('[data-s]'))e.onclick=()=>{sound=!sound;syncAudio()}
+syncAudio()
+
+</script><script>
+let bank=[
+  {
+    "id": 1,
+    "level": 1,
+    "skill": "明喻",
+    "question": "港灣像一把彎彎的鐮刀。",
+    "options": [
+      "明喻",
+      "暗喻",
+      "借喻",
+      "擬人"
+    ],
+    "answer": "明喻",
+    "explanation": "「像」把港灣的形狀比作鐮刀。"
+  },
+  {
+    "id": 2,
+    "level": 1,
+    "skill": "擬人",
+    "question": "晨霧害羞地掩住了臉。",
+    "options": [
+      "擬人",
+      "擬物",
+      "明喻",
+      "借代"
+    ],
+    "answer": "擬人",
+    "explanation": "「害羞」「掩臉」賦予晨霧人的神態和動作。"
+  },
+  {
+    "id": 3,
+    "level": 1,
+    "skill": "誇張",
+    "question": "他的鼾聲震塌了半座山。",
+    "options": [
+      "誇張",
+      "明喻",
+      "反語",
+      "借代"
+    ],
+    "answer": "誇張",
+    "explanation": "故意放大鼾聲的威力，突出聲音響亮。"
+  },
+  {
+    "id": 4,
+    "level": 1,
+    "skill": "對偶",
+    "question": "晚風吹竹影，春雨洗花塵。",
+    "options": [
+      "對偶",
+      "排比",
+      "層遞",
+      "頂真"
+    ],
+    "answer": "對偶",
+    "explanation": "兩句字數相等，晚風對春雨、吹對洗，結構相稱。"
+  },
+  {
+    "id": 5,
+    "level": 1,
+    "skill": "反問",
+    "question": "難道守時也要人提醒嗎？",
+    "options": [
+      "反問",
+      "設問",
+      "反語",
+      "雙關"
+    ],
+    "answer": "反問",
+    "explanation": "用問句強調守時無須別人提醒。"
+  },
+  {
+    "id": 6,
+    "level": 1,
+    "skill": "設問",
+    "question": "這家店靠甚麼留客？靠誠信。",
+    "options": [
+      "設問",
+      "反問",
+      "反復",
+      "頂真"
+    ],
+    "answer": "設問",
+    "explanation": "先提出問題，再由自己作答。"
+  },
+  {
+    "id": 7,
+    "level": 1,
+    "skill": "反復",
+    "question": "等啊，等啊，船總算靠岸了。",
+    "options": [
+      "反復",
+      "頂真",
+      "排比",
+      "層遞"
+    ],
+    "answer": "反復",
+    "explanation": "接連重說「等啊」，突出等待之久。"
+  },
+  {
+    "id": 8,
+    "level": 1,
+    "skill": "暗喻",
+    "question": "操場是校園的心臟。",
+    "options": [
+      "暗喻",
+      "明喻",
+      "擬人",
+      "借喻"
+    ],
+    "answer": "暗喻",
+    "explanation": "本體和喻體都出現，以「是」連接。"
+  },
+  {
+    "id": 9,
+    "level": 1,
+    "skill": "排比",
+    "question": "風掠過山林，雨掃過田野，雷震過河谷。",
+    "options": [
+      "排比",
+      "對偶",
+      "層遞",
+      "反復"
+    ],
+    "answer": "排比",
+    "explanation": "三個分句結構相近，並列描寫風雨雷。"
+  },
+  {
+    "id": 10,
+    "level": 1,
+    "skill": "頂真",
+    "question": "小路通向渡口，渡口連着小島。",
+    "options": [
+      "頂真",
+      "反復",
+      "排比",
+      "層遞"
+    ],
+    "answer": "頂真",
+    "explanation": "前句末和後句開頭以「渡口」銜接。"
+  },
+  {
+    "id": 11,
+    "level": 1,
+    "skill": "明喻",
+    "question": "水面宛如一匹青綢。",
+    "options": [
+      "明喻",
+      "擬人",
+      "暗喻",
+      "通感"
+    ],
+    "answer": "明喻",
+    "explanation": "「宛如」明確把水面比作青綢。"
+  },
+  {
+    "id": 12,
+    "level": 1,
+    "skill": "誇張",
+    "question": "我餓得能吞下十頭牛！",
+    "options": [
+      "誇張",
+      "反語",
+      "擬物",
+      "借代"
+    ],
+    "answer": "誇張",
+    "explanation": "把食量放大到不可能的程度，強調飢餓。"
+  },
+  {
+    "id": 13,
+    "level": 1,
+    "skill": "擬人",
+    "question": "鬧鐘不耐煩地催我起床。",
+    "options": [
+      "擬人",
+      "暗喻",
+      "擬物",
+      "反語"
+    ],
+    "answer": "擬人",
+    "explanation": "「不耐煩」是人的情緒。"
+  },
+  {
+    "id": 14,
+    "level": 1,
+    "skill": "對偶",
+    "question": "山高雲影薄，水遠客舟遲。",
+    "options": [
+      "對偶",
+      "排比",
+      "頂真",
+      "反復"
+    ],
+    "answer": "對偶",
+    "explanation": "兩句各五字，山高對水遠，雲影薄對客舟遲。"
+  },
+  {
+    "id": 15,
+    "level": 1,
+    "skill": "暗喻",
+    "question": "這條小溪是山村的銀腰帶。",
+    "options": [
+      "暗喻",
+      "明喻",
+      "借喻",
+      "誇張"
+    ],
+    "answer": "暗喻",
+    "explanation": "小溪和銀腰帶由「是」相連。"
+  },
+  {
+    "id": 16,
+    "level": 1,
+    "skill": "反問",
+    "question": "哪一句運用了反問？",
+    "options": [
+      "這點小事豈能難倒我？",
+      "這件小事誰辦妥了？",
+      "誰辦妥的？是小文。",
+      "你知道他何時回來嗎？"
+    ],
+    "answer": "這點小事豈能難倒我？",
+    "explanation": "「豈能」強調這件事難不倒我。"
+  },
+  {
+    "id": 17,
+    "level": 1,
+    "skill": "明喻",
+    "question": "哪一句運用了明喻？",
+    "options": [
+      "雨滴如散落的珍珠。",
+      "雨滴是細小的珍珠。",
+      "雨滴敲醒了小窗。",
+      "雨滴落在窗臺上。"
+    ],
+    "answer": "雨滴如散落的珍珠。",
+    "explanation": "「如」是明確的喻詞。"
+  },
+  {
+    "id": 18,
+    "level": 1,
+    "skill": "擬人",
+    "question": "哪一句運用了擬人？",
+    "options": [
+      "老榕樹向路人招手。",
+      "老榕樹如一把傘。",
+      "老榕樹遮住了陽光。",
+      "老榕樹是村口的傘。"
+    ],
+    "answer": "老榕樹向路人招手。",
+    "explanation": "「招手」賦予樹人的動作。"
+  },
+  {
+    "id": 19,
+    "level": 1,
+    "skill": "設問",
+    "question": "哪一句運用了設問？",
+    "options": [
+      "誰先到？是小林。",
+      "誰還沒到呢？",
+      "我豈能遲到？",
+      "他到底幾點到？"
+    ],
+    "answer": "誰先到？是小林。",
+    "explanation": "提出問題後立即交代答案。"
+  },
+  {
+    "id": 20,
+    "level": 1,
+    "skill": "誇張",
+    "question": "哪一句運用了誇張？",
+    "options": [
+      "那封信我等了八百年。",
+      "那封信我等了三天。",
+      "那封信載着鄉愁。",
+      "那封信悄悄來訪。"
+    ],
+    "answer": "那封信我等了八百年。",
+    "explanation": "人的壽命遠不足八百年，極言等候之久。"
+  },
+  {
+    "id": 21,
+    "level": 2,
+    "skill": "借代",
+    "question": "校隊出場，「十號」率先向觀眾揮手。",
+    "options": [
+      "借代",
+      "借喻",
+      "暗喻",
+      "擬人"
+    ],
+    "answer": "借代",
+    "explanation": "用球衣號碼代稱穿它的球員，兩者直接相關。"
+  },
+  {
+    "id": 22,
+    "level": 2,
+    "skill": "借喻",
+    "question": "望着湖中倒映的圓月，他伸手去撈那「銀盤」。",
+    "options": [
+      "借喻",
+      "借代",
+      "暗喻",
+      "明喻"
+    ],
+    "answer": "借喻",
+    "explanation": "以相似的銀盤代替月影，所標部分沒有本體。"
+  },
+  {
+    "id": 23,
+    "level": 2,
+    "skill": "通感",
+    "question": "笛聲帶着一絲薄荷的清涼。",
+    "options": [
+      "通感",
+      "明喻",
+      "誇張",
+      "擬人"
+    ],
+    "answer": "通感",
+    "explanation": "用觸覺的清涼描寫聽覺的笛聲。"
+  },
+  {
+    "id": 24,
+    "level": 2,
+    "skill": "反語",
+    "question": "見他把碗全摔了，姐姐說：「你可真穩當！」",
+    "options": [
+      "反語",
+      "反問",
+      "誇張",
+      "雙關"
+    ],
+    "answer": "反語",
+    "explanation": "表面讚他穩當，實際批評他冒失。"
+  },
+  {
+    "id": 25,
+    "level": 2,
+    "skill": "擬物",
+    "question": "聽到下課鈴，我們拍着翅膀飛出教室。",
+    "options": [
+      "擬物",
+      "擬人",
+      "明喻",
+      "借代"
+    ],
+    "answer": "擬物",
+    "explanation": "把人當作鳥來寫，直接寫人拍翅飛行。"
+  },
+  {
+    "id": 26,
+    "level": 2,
+    "skill": "襯托",
+    "question": "四野的寂靜更顯出那一聲鳥鳴的清亮。",
+    "options": [
+      "襯托",
+      "排比",
+      "反語",
+      "通感"
+    ],
+    "answer": "襯托",
+    "explanation": "用周圍的寂靜突出鳥聲的清亮。"
+  },
+  {
+    "id": 27,
+    "level": 2,
+    "skill": "層遞",
+    "question": "從有點不安，到十分害怕，最後竟嚇得昏倒。",
+    "options": [
+      "層遞",
+      "排比",
+      "頂真",
+      "反復"
+    ],
+    "answer": "層遞",
+    "explanation": "依恐懼程度由輕至重排列，句式並不整齊。"
+  },
+  {
+    "id": 28,
+    "level": 2,
+    "skill": "雙關",
+    "question": "鞋店廣告：「我們關心你的每一步。」",
+    "options": [
+      "雙關",
+      "反語",
+      "借代",
+      "設問"
+    ],
+    "answer": "雙關",
+    "explanation": "每一步兼指走路的腳步和人生的進程。"
+  },
+  {
+    "id": 29,
+    "level": 2,
+    "skill": "頂真",
+    "question": "回憶牽出一首歌，一首歌勾起一段情。",
+    "options": [
+      "頂真",
+      "排比",
+      "層遞",
+      "對偶"
+    ],
+    "answer": "頂真",
+    "explanation": "「一首歌」從前句末接到下句首。"
+  },
+  {
+    "id": 30,
+    "level": 2,
+    "skill": "反復",
+    "question": "故鄉啊，多少年了，故鄉啊！",
+    "options": [
+      "反復",
+      "排比",
+      "層遞",
+      "對偶"
+    ],
+    "answer": "反復",
+    "explanation": "隔着其他語句再呼喚故鄉，強調思念。"
+  },
+  {
+    "id": 31,
+    "level": 2,
+    "skill": "借代",
+    "question": "診室裏的「白袍」正在替病人聽診。",
+    "options": [
+      "借代",
+      "借喻",
+      "擬物",
+      "明喻"
+    ],
+    "answer": "借代",
+    "explanation": "用醫生穿的白袍代稱醫生。"
+  },
+  {
+    "id": 32,
+    "level": 2,
+    "skill": "通感",
+    "question": "那抹橙色看起來有點甜。",
+    "options": [
+      "通感",
+      "擬人",
+      "暗喻",
+      "反語"
+    ],
+    "answer": "通感",
+    "explanation": "以味覺的甜形容視覺的橙色。"
+  },
+  {
+    "id": 33,
+    "level": 2,
+    "skill": "反語",
+    "question": "他又遲到半小時，班長說：「真準時！」",
+    "options": [
+      "反語",
+      "雙關",
+      "反問",
+      "設問"
+    ],
+    "answer": "反語",
+    "explanation": "用正面的準時表達對遲到的不滿。"
+  },
+  {
+    "id": 34,
+    "level": 2,
+    "skill": "暗喻",
+    "question": "記憶是一冊褪色的相簿。",
+    "options": [
+      "暗喻",
+      "借喻",
+      "明喻",
+      "借代"
+    ],
+    "answer": "暗喻",
+    "explanation": "本體記憶和喻體相簿並列，以「是」相連。"
+  },
+  {
+    "id": 35,
+    "level": 2,
+    "skill": "擬物",
+    "question": "挨了批評，他垂下耳朵，夾着尾巴溜了。",
+    "options": [
+      "擬物",
+      "擬人",
+      "借喻",
+      "誇張"
+    ],
+    "answer": "擬物",
+    "explanation": "以動物的耳朵和尾巴寫人的窘態。"
+  },
+  {
+    "id": 36,
+    "level": 2,
+    "skill": "襯托",
+    "question": "滿牆灰磚，越發顯出窗邊那朵花的鮮紅。",
+    "options": [
+      "襯托",
+      "反語",
+      "誇張",
+      "擬人"
+    ],
+    "answer": "襯托",
+    "explanation": "灰磚作背景，目的是突出花色。"
+  },
+  {
+    "id": 37,
+    "level": 2,
+    "skill": "頂真",
+    "question": "哪一句運用了頂真？",
+    "options": [
+      "燈照小巷，小巷通河。",
+      "燈照小巷，月照長街。",
+      "小巷啊，幽深的小巷！",
+      "小巷盡頭有一盞燈。"
+    ],
+    "answer": "燈照小巷，小巷通河。",
+    "explanation": "「小巷」在兩句首尾相接。"
+  },
+  {
+    "id": 38,
+    "level": 2,
+    "skill": "對偶",
+    "question": "哪一句運用了對偶？",
+    "options": [
+      "潮平帆影直，風定水波清。",
+      "潮退了，漁船回來了。",
+      "風停了，停了好一會。",
+      "水波清得能看見魚。"
+    ],
+    "answer": "潮平帆影直，風定水波清。",
+    "explanation": "上下句各五字，結構一一對應。"
+  },
+  {
+    "id": 39,
+    "level": 2,
+    "skill": "通感",
+    "question": "哪一句運用了通感？",
+    "options": [
+      "這段琴音有絲絨的柔滑。",
+      "這段琴音如山泉。",
+      "這段琴音喚醒了我。",
+      "這段琴音十分悅耳。"
+    ],
+    "answer": "這段琴音有絲絨的柔滑。",
+    "explanation": "用手摸絲絨的觸感來形容聲音。"
+  },
+  {
+    "id": 40,
+    "level": 2,
+    "skill": "反語",
+    "question": "哪一句運用了反語？",
+    "options": [
+      "滿紙錯字，真是細心！",
+      "這字難道寫錯了？",
+      "這字錯在哪？少了一筆。",
+      "他仔細地改正錯字。"
+    ],
+    "answer": "滿紙錯字，真是細心！",
+    "explanation": "用「細心」諷刺粗心。"
+  },
+  {
+    "id": 41,
+    "level": 2,
+    "skill": "排比",
+    "question": "哪一句運用了排比？",
+    "options": [
+      "雲遮山，霧鎖江，雨打窗。",
+      "雲遮遠山，霧鎖長江。",
+      "雲遮山，山藏寺。",
+      "雲散了，終於散了。"
+    ],
+    "answer": "雲遮山，霧鎖江，雨打窗。",
+    "explanation": "三個主謂賓結構並列，形成排比。"
+  },
+  {
+    "id": 42,
+    "level": 2,
+    "skill": "借代",
+    "question": "哪一句運用了借代？",
+    "options": [
+      "今晚重讀魯迅。",
+      "今晚重讀那本書。",
+      "書是心靈的窗。",
+      "書頁在風中嘆氣。"
+    ],
+    "answer": "今晚重讀魯迅。",
+    "explanation": "用作者姓名代替他的作品。"
+  },
+  {
+    "id": 43,
+    "level": 3,
+    "skill": "借喻",
+    "question": "舞臺上，兩名舞者旋轉着。「兩隻彩蝶」忽然停住了。",
+    "options": [
+      "借喻",
+      "借代",
+      "擬物",
+      "暗喻"
+    ],
+    "answer": "借喻",
+    "explanation": "以動作和色彩的相似性作比，標示處只寫喻體。"
+  },
+  {
+    "id": 44,
+    "level": 3,
+    "skill": "借代",
+    "question": "頒獎台上，「金牌」正向銀牌得主握手致意。",
+    "options": [
+      "借代",
+      "借喻",
+      "擬物",
+      "暗喻"
+    ],
+    "answer": "借代",
+    "explanation": "以所得獎牌代替奪冠者，依靠實際關聯。"
+  },
+  {
+    "id": 45,
+    "level": 3,
+    "skill": "雙關",
+    "question": "鐘錶店招牌：「時來運轉」。其中「轉」有何妙處？",
+    "options": [
+      "雙關",
+      "反語",
+      "反復",
+      "借喻"
+    ],
+    "answer": "雙關",
+    "explanation": "兼指運氣好轉和指針轉動。"
+  },
+  {
+    "id": 46,
+    "level": 3,
+    "skill": "層遞",
+    "question": "起先只有一家響應，後來全村加入，終於傳遍全省。",
+    "options": [
+      "層遞",
+      "排比",
+      "襯托",
+      "反復"
+    ],
+    "answer": "層遞",
+    "explanation": "響應範圍從一家擴至全村再到全省。"
+  },
+  {
+    "id": 47,
+    "level": 3,
+    "skill": "通感",
+    "question": "那陣幽香聽來竟有高低起伏。",
+    "options": [
+      "通感",
+      "借喻",
+      "明喻",
+      "擬物"
+    ],
+    "answer": "通感",
+    "explanation": "用聽覺的音高起伏描摹嗅覺的香氣。"
+  },
+  {
+    "id": 48,
+    "level": 3,
+    "skill": "襯托",
+    "question": "特寫空蕩的看臺，只為突出那位仍在鼓掌的老人。",
+    "options": [
+      "襯托",
+      "層遞",
+      "反語",
+      "對偶"
+    ],
+    "answer": "襯托",
+    "explanation": "以空看臺為陪襯，突出老人獨自支持的形象。"
+  },
+  {
+    "id": 49,
+    "level": 3,
+    "skill": "擬物",
+    "question": "畢業後，同學們在各地扎根、抽芽。",
+    "options": [
+      "擬物",
+      "借喻",
+      "暗喻",
+      "擬人"
+    ],
+    "answer": "擬物",
+    "explanation": "以植物生長的動作寫同學發展，沒有直接用植物名稱替人。"
+  },
+  {
+    "id": 50,
+    "level": 3,
+    "skill": "借代",
+    "question": "會後，三位「筆桿子」留下來起草公函。",
+    "options": [
+      "借代",
+      "借喻",
+      "暗喻",
+      "擬物"
+    ],
+    "answer": "借代",
+    "explanation": "以書寫工具代稱擅長寫作的人。"
+  },
+  {
+    "id": 51,
+    "level": 3,
+    "skill": "借喻",
+    "question": "夜航時，江面上的漁火亮了。「碎金」隨波搖晃。",
+    "options": [
+      "借喻",
+      "借代",
+      "明喻",
+      "暗喻"
+    ],
+    "answer": "借喻",
+    "explanation": "以形色相似的碎金直接代替漁火的倒影。"
+  },
+  {
+    "id": 52,
+    "level": 3,
+    "skill": "雙關",
+    "question": "理髮店勸人放下往事：「從頭開始。」",
+    "options": [
+      "雙關",
+      "反語",
+      "反復",
+      "頂真"
+    ],
+    "answer": "雙關",
+    "explanation": "同時指從頭髮入手和重新開始人生。"
+  },
+  {
+    "id": 53,
+    "level": 3,
+    "skill": "反復",
+    "question": "我記得那張臉。許多年過去了，我記得那張臉。",
+    "options": [
+      "反復",
+      "頂真",
+      "排比",
+      "層遞"
+    ],
+    "answer": "反復",
+    "explanation": "同一語句隔開再現，並無首尾相接。"
+  },
+  {
+    "id": 54,
+    "level": 3,
+    "skill": "層遞",
+    "question": "廣場漸空，只剩三五人，末了連一個人也沒有。",
+    "options": [
+      "層遞",
+      "襯托",
+      "對偶",
+      "頂真"
+    ],
+    "answer": "層遞",
+    "explanation": "人數由多至少，逐步遞減。"
+  },
+  {
+    "id": 55,
+    "level": 3,
+    "skill": "設問",
+    "question": "這樣做難嗎？說難也難，說易也易。",
+    "options": [
+      "設問",
+      "反問",
+      "反語",
+      "雙關"
+    ],
+    "answer": "設問",
+    "explanation": "後文對問題作出回答，問句用來引出討論。"
+  },
+  {
+    "id": 56,
+    "level": 3,
+    "skill": "借喻",
+    "question": "哪一句運用了借喻？",
+    "options": [
+      "雨後，天邊架起七彩橋。",
+      "彩虹是一座七彩橋。",
+      "彩虹猶如七彩橋。",
+      "彩虹悄悄探出頭來。"
+    ],
+    "answer": "雨後，天邊架起七彩橋。",
+    "explanation": "只用七彩橋指彩虹，沒有明說本體。"
+  },
+  {
+    "id": 57,
+    "level": 3,
+    "skill": "擬物",
+    "question": "哪一句運用了擬物？",
+    "options": [
+      "他在人群裏游來游去，擺動魚鰭。",
+      "他像魚般穿過人群。",
+      "人群是翻湧的海。",
+      "人潮吞沒了他的身影。"
+    ],
+    "answer": "他在人群裏游來游去，擺動魚鰭。",
+    "explanation": "把人當魚寫，直接賦予他魚鰭。"
+  },
+  {
+    "id": 58,
+    "level": 3,
+    "skill": "雙關",
+    "question": "哪一句運用了雙關？",
+    "options": [
+      "眼鏡店說，做人要有遠見。",
+      "眼鏡店說，新鏡輕如羽。",
+      "眼鏡店說，鏡框在等你。",
+      "眼鏡店說，清晰最重要。"
+    ],
+    "answer": "眼鏡店說，做人要有遠見。",
+    "explanation": "遠見兼指視力看得遠和處事有眼光。"
+  },
+  {
+    "id": 59,
+    "level": 3,
+    "skill": "反問",
+    "question": "哪一句運用了反問？",
+    "options": [
+      "誰肯把家園拱手讓人！",
+      "誰肯去？小方肯去。",
+      "誰把鑰匙留在這裏？",
+      "誰知道他幾點回家？"
+    ],
+    "answer": "誰肯把家園拱手讓人！",
+    "explanation": "以問句斷定沒有人願意讓出家園。"
+  },
+  {
+    "id": 60,
+    "level": 3,
+    "skill": "層遞",
+    "question": "哪一句運用了層遞？",
+    "options": [
+      "由村入鎮，最終推廣至全國。",
+      "村有田，鎮有街，城有樓。",
+      "路通村，村傍水。",
+      "山村靜，古鎮幽。"
+    ],
+    "answer": "由村入鎮，最終推廣至全國。",
+    "explanation": "推廣範圍逐級擴大，重點在次序。"
+  },
+  {
+    "id": 61,
+    "level": 3,
+    "skill": "襯托",
+    "question": "哪一句運用了襯托？",
+    "options": [
+      "一聲蟲鳴，更顯深夜寂靜。",
+      "一聲蟲鳴，驚醒了我。",
+      "蟲聲細得像一縷絲。",
+      "蟲鳴時斷時續。"
+    ],
+    "answer": "一聲蟲鳴，更顯深夜寂靜。",
+    "explanation": "用細小的聲響反襯環境的寂靜。"
+  },
+  {
+    "id": 62,
+    "level": 3,
+    "skill": "通感",
+    "question": "哪一句運用了通感？",
+    "options": [
+      "那聲叫喊是鮮紅的。",
+      "暮色裏的燈是星星。",
+      "暮色裏鐘聲如雷。",
+      "暮色裏海風冰冷。"
+    ],
+    "answer": "那聲叫喊是鮮紅的。",
+    "explanation": "以視覺的「鮮紅」形容聽到的喊叫聲。"
+  }
+]
+function shuffle(list){
+ let b=list.slice()
+ for(let i=b.length-1;i>0;i--){let j=floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}
+ return b
+}
+function generate(retry){
+ return (retry||[3,4,3].flatMap((n,i)=>shuffle(bank.filter(q=>q.level===i+1)).slice(0,n))).map(q=>({...q,options:shuffle(q.options)}))
+}
+function validate(list){
+ return Array.isArray(list)&&[3,4,3].every((n,i)=>list.filter(q=>q.level===i+1).length>=n)&&list.every(q=>Array.isArray(q.options)&&q.options.length===4&&new Set(q.options).size===4&&q.options.includes(q.answer)&&q.options.every(v=>typeof v==='string'&&v)&&q.question&&q.skill&&q.explanation)
+}
+function replaceBank(data){
+ if(!validate(data))throw Error('請核對欄位、四個選項及各級題數')
+ bank=data
+}
+if(false)fetch('./data/questions.json',{cache:'no-store'}).then(r=>r.json()).then(replaceBank).catch(()=>{$('help').textContent='說明（備用題庫）'})
+function promptText(q){
+ if(q.question.includes('？')&&q.question.endsWith('？')&&(q.question.startsWith('哪一句')||q.question.includes('有何妙處')))return q.question
+ return q.question+(q.question.includes('「')&&['借喻','借代'].includes(q.skill)?'　引號內用了哪種修辭？':'　主要修辭是？')
+}
+
+</script><script>
+function report(){
+ mode='report';let wrong=results.filter(r=>!r.right),n=results.length,ok=n-wrong.length
+ let title=review?'錯題重溫完成':!life?'被捕':ok===10?'完美逃亡':'成功逃亡'
+ let summary=student+'　｜　答對 '+ok+' / '+n+'　正確率 '+(100*ok/n).toFixed(1)+'%\n剩餘生命 '+life+'　最長連擊 '+best+'　金幣 '+coins+'　總分 '+score
+ let missed=new Set(wrong.map(r=>r.q.skill)),good=new Set(results.map(r=>r.q.skill).filter(s=>!missed.has(s)))
+ let notes='已掌握（本局答對）　'+([...good].join('、')||'暫無')+'\n容易混淆　'+([...new Set(wrong.map(({q,lane})=>q.skill+(q.options.includes(q.skill)?'（誤選'+q.options[lane]+'）':'')))].join('、')||'本局無錯題')+'\n建議重溫　'+(wrong.length?[...missed].map(s=>wrong.find(r=>r.q.skill===s).q.explanation).join(' '):'為每種已答對的修辭另寫一個例句。')
+ let txt='警匪逃亡 · 修辭飆車　'+title+'\n'+summary+'\n'+notes+'\n'
+ show('<h2 id="title"></h2><p id="summary"></p><button id="again" class="main">重新挑戰</button> <button id="wrong">只重溫錯題</button> <button id="menu">首頁</button><h3>學習報告</h3><button id="copy">複製學習報告</button> <button id="download">下載學習報告</button><p id="notes"></p>')
+ $('title').textContent=title;$('summary').textContent=summary;$('notes').textContent=notes
+ results.forEach(({q,lane,right},i)=>{
+ let opt=j=>'ABCD'[j]+'. '+q.options[j],lines=[(i+1)+'. '+promptText(q),q.options.map((_,j)=>opt(j)).join('　'),(right?'答對':'答錯')+'　你的答案 '+opt(lane)+'　正解 '+opt(q.options.indexOf(q.answer)),q.skill+'｜'+q.explanation]
+ let el=document.createElement('section');el.className=right?'':'bad';el.style.whiteSpace='pre-line';el.textContent=lines.join('\n');$('panel').append(el);txt+='\n'+el.textContent+'\n'
+ })
+ try{localStorage.setItem('rhetoric-last',txt)}catch{}
+ $('wrong').hidden=!wrong.length;$('wrong').onclick=()=>start(wrong.map(r=>r.q));$('again').onclick=()=>start()
+ $('menu').onclick=()=>{closePanel();mode='home';$('race').hidden=true;$('home').hidden=false}
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('copy').textContent='已複製'}catch{let el=document.createElement('textarea');el.value=txt;$('copy').after(el);el.select();if(document.execCommand('copy')){el.remove();$('copy').textContent='已複製'}}}
+ $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+txt],{type:'text/plain;charset=utf-8'}));a.download='修辭飆車學習報告.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+}
+
+</script><script>
+let lowPower=false,frameAvg=.017
+let mode='home',quiz=[],results=[],life,score,coins,streak,best,travel,elapsed,anim,speed,lane,pos,velocity,follow,bump,boost,skid,right,last,distance,items,slow,previous=performance.now(),tick,student,review
+const which=()=>clamp(floor((pos+1)*2),0,3)
+let keys=new Set(),pointer=0,px=0,py=0,drag=null,pid
+function clearInput(){keys.clear();pointer=0;drag=null;pid=null}
+window.addEventListener('keydown',e=>{if(mode==='run'&&['ArrowLeft','ArrowRight','KeyA','KeyD'].includes(e.code)){keys.add(e.code);e.preventDefault()}})
+window.addEventListener('keyup',e=>keys.delete(e.code))
+window.addEventListener('blur',clearInput)
+let pad=$('touch')
+pad.onpointerdown=e=>{
+ if(pid!=null)return
+ pad.setPointerCapture(e.pointerId);pid=e.pointerId;px=e.clientX;py=pos
+ pointer=px<innerWidth/2?-1:1
+}
+pad.onpointermove=e=>{if(pid===e.pointerId&&abs(e.clientX-px)>9){pointer=0;drag=clamp(py+2.2*(e.clientX-px)/canvas.clientWidth,-.91,.91)}}
+pad.onlostpointercapture=e=>{if(pid===e.pointerId)clearInput()}
+function hud(){
+ $('progress').textContent=String(min(quiz.length,results.length+1)).padStart(2,'0')+'/'+quiz.length
+ $('lives').textContent='♥'.repeat(life)+'♡'.repeat(3-life)
+ $('points').textContent=score+' 分';$('combo').textContent=streak>=2?streak+' 連擊':''
+ let q=quiz[results.length];if(!q)return
+ $('q').textContent=promptText(q)
+ $('answers').replaceChildren()
+ q.options.forEach((s,i)=>{let d=document.createElement('div'),b=document.createElement('b');b.textContent='ABCD'[i];d.append(b,s);$('answers').append(d)})
+}
+function show(html){$('panel').innerHTML=html;$('modal').hidden=false;$('panel').scrollTop=0}
+function closePanel(){$('modal').hidden=true}
+$('help').onclick=()=>{
+ show('<h2>駛入正確的路口</h2><p>每題 15 秒，車輛自動前進。電腦長按 ← → 或 A、D，手機按住道路左半或右半，亦可橫滑。放手後車身會回正。</p><p>四條路從左至右是 A、B、C、D。黃色標記代表目前位置。倒數結束，以車身中心所在的路判定。點選答案無效。</p><p>答對加 100 分，連對 3 題加速，連對 5 題另加 200 分。金幣每枚 10 分，撞筒只減速。錯 3 題被捕，仍可繼續練習。</p><p>班別和學號可留空，資料只留在本機。切到其他分頁會暫停計時。</p><h3>目前題庫共 '+bank.length+' 題</h3><input type="file" accept=".json" id="file"><p id="msg">教師可在此載入本機 JSON 題庫。</p><button class="main" id="back">返回首頁</button>')
+ $('back').onclick=closePanel
+ $('file').onchange=async e=>{try{replaceBank(JSON.parse(await e.target.files[0].text()));$('msg').textContent='已載入 '+bank.length+' 題'}catch(err){$('msg').textContent='未能匯入，請檢查 JSON 格式。'}}
+}
+function start(retry){
+ clearInput();closePanel();$('home').hidden=true;$('race').hidden=false;$('note').hidden=true
+ student=($('group').value.trim()||'未填班別')+'　'+($('num').value.trim()||'未填學號')
+ review=!!retry;quiz=generate(retry);results=[];life=3;distance=74;pos=follow=-.25
+ score=coins=streak=best=travel=elapsed=anim=speed=velocity=bump=boost=skid=slow=0
+ tick=-1;last=-10;lane=1;mode='count';previous=performance.now();audioStart()
+ items=quiz.flatMap((_,i)=>[3.1,4,6.4,8.7].map((t,j)=>({time:i*15+t,x:floor(Math.random()*4)*.5-.75,gold:j!==2})))
+ hud();$('race').querySelector('header').hidden=true;$('count').textContent='3'
+}
+$('play').onclick=()=>start()
+function judge(){
+ let q=quiz[results.length];lane=which();right=q.options[lane]===q.answer
+ results.push({q,lane,right});last=elapsed
+ pos=clamp((pos-(lane*.5-.75))*4,-.82,.82);velocity=0;drag=null
+ let extra=''
+ if(right){
+ score+=100;best=max(best,++streak);boost=elapsed+(streak===3?3.5:1.35)
+ distance=min(104,distance+24);cue('yes')
+ if(streak===5){score+=200;extra='連擊 +200　'}
+ if(streak===3)extra='三連加速　'
+ }else{
+ streak=0;life=max(0,life-1);distance=max(3,min(life*27,distance-29));bump=elapsed+.45;skid=elapsed+.72;cue('no')
+ }
+ $('note').hidden=false;$('note').style.color=right?'#69ffce':'#ffb6c1'
+ $('note').textContent=(right?'正確！ '+extra:'正解 '+ 'ABCD'[q.options.indexOf(q.answer)]+' '+q.answer+'　')+q.explanation
+ hud()
+ if(results.length===quiz.length||(!life&&results.filter(r=>!r.right).length===3&&!right)){
+ mode=results.length===quiz.length?'finish':'caught';anim=0;clearInput();cue(life?'win':'fail')
+ }
+}
+function drive(dt){
+ let dir=pointer||Number(keys.has('ArrowRight')||keys.has('KeyD'))-Number(keys.has('ArrowLeft')||keys.has('KeyA'))
+ let target=drag==null?dir*1.41:clamp((drag-pos)*9,-1.6,1.6)
+ velocity+=(target-velocity)*(1-Math.exp(-dt*(target?12:19)))
+ pos=clamp(pos+velocity*dt,-.91,.91)
+ follow+=(pos-follow)*(1-Math.exp(-dt*5))
+ speed+=((elapsed<slow?91:elapsed<boost?256:182+8*sin(elapsed*3))-speed)*(1-Math.exp(-dt*5))
+ travel+=dt*speed/187;distance=max(life?life*10:2,distance-dt*.66)
+ for(let o of items)if(!o.hit&&elapsed>=o.time&&elapsed-o.time<.15&&abs(pos-o.x)<.202){
+ o.hit=true;if(o.gold){coins++;score+=10;$('points').textContent=score+' 分';cue('coin')}else{bump=elapsed+.43;slow=elapsed+1;cue('hit')}}
+}
+function update(dt){
+ if(mode==='count'){
+ anim+=dt;let n=3-floor(anim)
+ if(n!==tick){cue(n>0?'tick':'go');tick=n}
+ $('count').textContent=n>0?n:'GO!';speed=anim*54;travel+=speed*dt/185
+ if(anim>=3){mode='run';dt=anim-3;anim=0;$('race').querySelector('header').hidden=false}else dt=0
+ }
+ while(mode==='run'&&dt>1e-9){
+ let bound=(results.length+1)*15,d=min(dt,1/60,bound-elapsed);elapsed+=d;dt-=d;drive(d)
+ if(elapsed>=bound-1e-8){elapsed=bound;judge()}
+ }
+ if(mode==='run'){
+ let left=15*(results.length+1)-elapsed
+ if(left<=3&&tick!==Math.ceil(left)){tick=Math.ceil(left);cue('tick')}
+ $('count').textContent=elapsed<.69?'GO!':''
+ $('time').textContent=(Math.ceil(left*10)/10).toFixed(1)+' 秒'
+ $('bar').style.width=left/15*100+'%'
+ for(let [i,e] of Array.from($('answers').children).entries())e.classList.toggle('on',which()===i)
+ if(elapsed-last>3.65)$('note').hidden=true
+ }
+ if(mode==='caught'||mode==='finish'){
+ if(mode==='finish'){$('time').textContent='0.0 秒';$('bar').style.width='0%'}
+ anim+=dt;travel+=dt*(life?1:max(0,1-anim));speed=life?235:max(0,180*(1-anim))
+ if(anim>2.45){
+ if(ac){clearInterval(clock);ac.suspend()}
+ if(mode==='caught'){
+ mode='wait';show('<h2>已被捕</h2><p>三次機會已用完，還有 '+(quiz.length-results.length)+' 題。繼續練習可取得完整報告，本局仍記為被捕。</p><button class="main" id="resume">繼續完成練習</button> <button id="end">查看目前報告</button>')
+ $('resume').onclick=()=>{closePanel();mode='run';anim=0;previous=performance.now();audioStart()};$('end').onclick=report
+ }else report()
+ }}
+ $('race').classList.toggle('hit',elapsed<skid)
+ $('speed').textContent=round(speed)+' km/h';$('gap').textContent='警車 '+round(distance)+' m'
+ $('place').textContent=scenes[min(7,floor(elapsed/18.75))]
+ soundFrame(elapsed+anim);render(elapsed)
+}
+function frame(now){
+ let dt=max(0,(now-previous)/1000);previous=now
+ if(dt>0&&dt<.1){frameAvg+=(dt-frameAvg)*.025;if(frameAvg>.031)lowPower=true;else if(frameAvg<.020)lowPower=false}
+ if(!document.hidden){if(mode==='home')titleScene(now/1000);else if(!['report','wait'].includes(mode))update(dt)}
+ requestAnimationFrame(frame)
+}
+document.addEventListener('visibilitychange',()=>{previous=performance.now();clearInput();if(ac&&!['home','wait','report'].includes(mode))document.hidden?ac.suspend():ac.resume()})
+resize();requestAnimationFrame(frame)
+new ResizeObserver(([entry])=>{$('race').style.setProperty('--edge',entry.target.offsetHeight+6+'px')}).observe(document.querySelector('header'))
+
+</script></body></html>
